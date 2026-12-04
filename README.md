@@ -1,12 +1,12 @@
 # Maths Quest — L’Académie des Nombres
 
-Jeu de mathématiques pour les élèves, avec quatre niveaux mêlant calcul, fractions, géométrie, statistiques, probabilités et algèbre.
+Jeu de mathématiques pour les élèves, avec six niveaux mêlant calcul, fractions, géométrie, statistiques, probabilités et algèbre.
 
 🎮 [Jouer à Maths Quest](https://offsidealex.github.io/Maths-Quest/)
 
-## Version publique 0.3.86
+## Version publique 0.3.87
 
-Les niveaux 1 à 4 sont disponibles. Chaque épreuve comporte dix questions ; huit bonnes réponses permettent de poursuivre. Les niveaux se débloquent dans l’ordre de progression. Les raccourcis de changement de niveau réservés au développement sont retirés.
+Les niveaux 1 à 5 sont jouables. Le niveau 6 est accessible en aperçu après le voyage en dirigeable. Chaque épreuve comporte dix questions ; huit bonnes réponses permettent de poursuivre. Les niveaux se débloquent dans l’ordre de progression. Les raccourcis de changement de niveau réservés au développement sont retirés.
 
 La connexion utilise le compte Activités mentales. La classe UE est disponible dans la liste des classes. Le mode invité permet également de jouer.
 
@@ -17,7 +17,8 @@ La connexion utilise le compte Activités mentales. La classe UE est disponible 
 3. L’Observatoire royal
 4. La Forge des Nombres
 
-Les prochains niveaux seront publiés au fur et à mesure de leur finalisation.
+5. La Cité des Nuages
+6. Le Port des Marées (aperçu)
 
 ## Publication
 

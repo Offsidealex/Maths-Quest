@@ -1,0 +1,17 @@
+#voyagePort{position:fixed;inset:0;z-index:99999;background:#121f36;color:white;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center}
+#voyagePort[hidden],#voyagePort [hidden]{display:none}
+#voyagePort header,#voyagePort footer{padding:.65rem;background:#172e51;color:#ffe8a8}
+#voyagePort h2{font-size:clamp(1.1rem,3vw,1.65rem);margin:0}
+#voyagePort main{display:grid;place-items:center;overflow:hidden;container-type:size}
+#portFrame{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;overflow:hidden;background:url(assets/port.webp) center/cover}
+#flightArt,#takeoff{position:absolute;inset:0;background:center/cover}
+#flightArt{background-image:url(assets/voyage.webp);animation:approach 7s linear both}
+#takeoff{background-image:url(assets/cite-nuages-v0383.webp);animation:cloudCover 3.2s both}
+#airship{position:absolute;left:32%;top:32%;width:16%;aspect-ratio:1.25;background:url(assets/port.webp) 0% 79% / 627% auto;clip-path:polygon(3% 10%,20% 12%,31% 4%,56% 3%,75% 9%,88% 24%,96% 43%,92% 50%,79% 61%,68% 87%,58% 98%,37% 97%,29% 82%,31% 70%,22% 62%,9% 60%,2% 46%,9% 37%);animation:lift 3.2s ease-in both}
+#quayHero{position:absolute;left:17%;bottom:8%;height:11%;transform:translateX(-50%)}
+#voyagePort footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8rem}
+#voyagePort button{font:inherit;cursor:pointer;padding:.45em .9em;border-radius:.45rem}
+@keyframes approach{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes lift{to{transform:translate(190%,-95%) scale(.7)}}
+@keyframes cloudCover{0%,55%{opacity:1}80%{filter:brightness(1.75)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#voyagePort *{animation:none}}
