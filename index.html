@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111d31">
-  <title>Maths Quest — version 0.3.86-public — Bleu royal & or</title>
+  <title>Maths Quest — version 0.3.87-public — Bleu royal & or</title>
   <style>
     :root { font-family:system-ui,sans-serif; background:#101c2d; color:#eee6d4; color-scheme:dark; }
     * { box-sizing:border-box; }
@@ -1355,7 +1355,7 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
   const MODULES = [{"id": "tables", "module": "mult", "title": "Tables de multiplication"}, {"id": "relatifs", "module": "add_rel", "title": "Addition de relatifs"}, {"id": "fractions", "module": "frac_equiv", "title": "Fractions équivalentes"}, {"id": "niveau2-conv_long", "module": "conv_long", "title": "Conversions de longueurs"}, {"id": "niveau2-tableau_prop1", "module": "tableau_prop1", "title": "Tableaux — Niveau 1"}, {"id": "niveau2-etendue", "module": "etendue", "title": "Étendue d'une série"}, {"id": "niveau2-probas_simples", "module": "probas_simples", "title": "Probabilités — Niveau 1"}, {"id": "niveau2-expressions", "module": "expressions", "title": "Calcul d'expressions"}, {"id": "niveau2-eq_niv1", "module": "eq_niv1", "title": "Équations — Niveau 1"}, {"id": "niveau3-mult10", "module": "mult10", "title": "Multiplier par 10, 100, 1 000"}, {"id": "niveau3-mult_rel", "module": "mult_rel", "title": "Multiplication de relatifs"}, {"id": "niveau3-arrondir", "module": "arrondir", "title": "Arrondir au dixième"}, {"id": "niveau3-carre", "module": "carre", "title": "Calculer un carré"}, {"id": "niveau3-moyenne", "module": "moyenne", "title": "Calcul de moyenne"}, {"id": "niveau3-conversions2", "module": "conversions2", "title": "Conversions masses, volumes, aires"}, {"id": "niveau3-angles", "module": "angles", "title": "Angles dans un triangle"}, {"id": "niveau3-tableau_prop2", "module": "tableau_prop2", "title": "Tableaux — Niveau 2"}, {"id": "niveau3-pct_variation", "module": "pct_variation", "title": "Augmentation / diminution en %"}, {"id": "niveau3-probas_des", "module": "probas_des", "title": "Probabilités — Niveau 2"}, {"id": "niveau3-reductions", "module": "reductions", "title": "Réductions d'expressions"}, {"id": "niveau3-eq_niv2", "module": "eq_niv2", "title": "Équations — Niveau 2"}, {"id": "niveau3-eq_niv7", "module": "eq_niv7", "title": "Équations — Niveau 7"}, {"id": "niveau5-div10", "module": "div10", "title": "Diviser par 10, 100, 1 000"}, {"id": "niveau5-sub_rel", "module": "sub_rel", "title": "Soustraction de relatifs"}, {"id": "niveau5-add_frac", "module": "add_frac", "title": "Addition de fractions"}, {"id": "niveau5-mediane", "module": "mediane", "title": "Médiane d'une série"}, {"id": "niveau5-geo_aire", "module": "geo_aire", "title": "Aires de triangles"}, {"id": "niveau5-pct_simples", "module": "pct_simples", "title": "Pourcentages simples"}, {"id": "niveau5-dev_simple", "module": "dev_simple", "title": "Développement simple"}];
   const SESSION = 'mq-am-session-v1', CACHE = 'mq-am-progress-v1-', QUEUE = 'mq-am-outbox-v1-';
   let identity = null, generation = 0, refreshing = null, syncing = null, syncAgain = false, status = 'Mode invité · progression sur cet appareil';
-  let bridge = null;
+  let bridge = null, resumeGeneration = null;
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (_) { return fallback; } };
   const write = (key, value) => { localStorage.setItem(key, JSON.stringify(value)); };
   const savedIdentity = () => { try { return JSON.parse(sessionStorage.getItem(SESSION)); } catch (_) { return null; } };
@@ -1415,7 +1415,7 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
     if (pupils.length !== 1) throw new Error('Compte élève non reconnu. Reconnecte-toi.');
   }
   function setIdentity(who) {
-    generation++; identity = who; persistIdentity(); controls();
+    generation++; identity = who; resumeGeneration = who ? generation : null; persistIdentity(); controls();
     bridge?.apply(who ? read(cacheKey(who.eleve.id), []) : null, true);
     notify(who ? 'Connexion établie · synchronisation…' : 'Mode invité · progression sur cet appareil');
   }
@@ -1426,7 +1426,7 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
     if (ticket !== generation) return;
     if (!res.ok || data.error || !data.session || !data.eleve) throw new Error(data.error || 'Connexion impossible.');
     setIdentity({ session: data.session, eleve: data.eleve });
-    try { await validate(identity); await sync(); } catch (e) { notify(e.message); }
+    try { await sync(); } catch (e) { notify(e.message); }
   }
   function logout() { setIdentity(null); }
   async function sync() {
@@ -1460,7 +1460,12 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
       }
     })();
     syncing = { who, promise };
-    try { await promise; } finally { if (syncing?.promise === promise) syncing = null; }
+    try { await promise; } finally {
+      if (syncing?.promise === promise) syncing = null;
+      if (who === identity && ticket === generation && resumeGeneration === ticket) {
+        resumeGeneration = null; bridge?.resume();
+      }
+    }
   }
   function record(result) {
     if (!identity || result.account !== identity.eleve.id) return;
@@ -1655,6 +1660,16 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
     function isChallengeCompleted(stage=currentStage){
       const challenge=challenges.find(item=>item.stage===stage);
       return !!challenge&&completedChallenges.has(challenge.id);
+    }
+    // Reprise de quête : un point de passage propre à chaque compte, jamais au mode invité.
+    function rememberQuestPosition(stage){
+      if(!window.MQAccount?.accountId())return;
+      const challenge=challenges.find(c=>c.stage===stage);if(!challenge)return;
+      const key=window.MQAccount.progressKey()+'-position';
+      try{
+        const prior=challenges.find(c=>c.id===localStorage.getItem(key));
+        if(!prior||prior.stage<stage)localStorage.setItem(key,challenge.id);
+      }catch(_){}
     }
     function markChallengeCompleted(stage){
       const challenge=challenges.find(item=>item.stage===stage);if(!challenge)return;
@@ -1935,6 +1950,7 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
         animation.cancel();animation=null;
       }
       lookAlongPath(path,1);hero.style.left=target.left;hero.style.top=target.top;hero.classList.remove('walking');settleHero();
+      rememberQuestPosition(2);
       message.textContent='Deuxième épreuve atteinte : Additions de relatifs.';
       if(!await pauseAtCircle(id,2))return;
       showTransition();
@@ -1961,7 +1977,7 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
       }
       lookAlongPath(path,1);hero.style.left=target.left;hero.style.top=target.top;hero.classList.remove('walking');settleHero();
       if(!await pauseAtCircle(id,currentStage))return;
-      if(!reverse){showTransition();return}
+      if(!reverse){rememberQuestPosition(3);showTransition();return}
       arrival.hidden=false;updateArrival();nextTrial.focus({preventScroll:true});
     }
     function continueToThird(){return travelFractionPath(false)}
@@ -2014,6 +2030,7 @@ body:has(dialog[open]) #appFullscreen{visibility:hidden}
     }
     async function finishTrial(id){
       if(id!==tripId)return;
+      rememberQuestPosition(1);
       hero.classList.remove('walking');settleHero();
       arrival.hidden=true;
       if(passed){arrival.querySelector('.arrival-heading').textContent='🏆 Épreuve remportée !';arrival.querySelector('strong').textContent='Tables de multiplication : validées';arrival.querySelector('small').textContent='La voie suivante est débloquée';startTrial.textContent='↻ Rejouer les tables';}
@@ -2376,6 +2393,7 @@ eq_niv1:{group:'Équations',color:'#2563eb',icon:'=',title:'Équations — Nivea
       hideObservatoryEntrance();setCourtWorld(nextWorld);
       hideLevelTwoEntrance();hideTransition();arrival.hidden=true;oath.hidden=true;
       courtScreen.hidden=false;courtTrial.hidden=true;document.getElementById('courtComplete').hidden=true;cancelCourt();cancelVictory();courtAt=0;currentStage=courtBase;
+      rememberQuestPosition(currentStage);
       Object.assign(courtHero.style,courtPosition(courtPoints[0]));courtRest(6);
       document.getElementById('courtAction').hidden=false;document.getElementById('courtAction').textContent='⚔ Commencer le parcours';
       courtMessage.textContent=courtWorld===5?'Bienvenue dans la Cité des Nuages ! Sept épreuves t’attendent.':courtWorld===4?'Bienvenue à la Forge des Nombres ! Six épreuves t’attendent.':courtWorld===3?'Bienvenue à l’Observatoire royal ! Sept épreuves t’attendent sous les étoiles.':'Bienvenue dans la Cour des Savoirs ! Six épreuves t’attendent autour du cheval.';
@@ -2428,6 +2446,7 @@ eq_niv1:{group:'Équations',color:'#2563eb',icon:'=',title:'Équations — Nivea
         cancelAnimationFrame(courtRaf);courtAnimation=null;Object.assign(courtHero.style,path[path.length-1]);active.cancel();
       }else{faceAt(duration);Object.assign(courtHero.style,path[path.length-1]);}
       courtAt=target;currentStage=target+courtBase-1;
+      if(target<=courtModules.length)rememberQuestPosition(currentStage);
       courtRest(courtWorld>=3?6:[6,5,5,6,6,7,6,0][target]);
       if(enteringObservatory){
         courtMessage.textContent='🏆 Les six défis sont validés ! Le héros monte vers l’Observatoire royal.';
@@ -3048,12 +3067,62 @@ LEVEL_THREE_MODULES.geo_aire.title='Aires de triangles';LEVEL_THREE_MODULES.geo_
     const cornerFullscreen=document.getElementById('appFullscreen');
     cornerFullscreen.addEventListener('click',toggleAppFullscreen);
     document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;cornerFullscreen.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');cornerFullscreen.title=on?'Quitter le plein écran':'Plein écran';cornerFullscreen.setAttribute('aria-pressed',String(on))});
-    window.MQAccount?.attach({apply(ids,reset){
+    // Le point d'arrivée est calculé avec les validations du compte, après synchronisation.
+    // Les accès directs déjà empruntés sont conservés localement, par élève.
+    const resumeRanges=[[1,3],[5,10],[12,18],[19,24],[25,31]];
+    function chooseResumeStage(done,checkpoint){
+      if(!done.size&&!checkpoint)return null;
+      let world=resumeRanges.findIndex(([lo,hi])=>checkpoint>=lo&&checkpoint<=hi);
+      if(world<0)world=0;
+      for(;world<resumeRanges.length;world++){
+        const [lo,hi]=resumeRanges[world];
+        for(let stage=lo;stage<=hi;stage++)if(!done.has(stage))return {world:world+1,stage};
+      }
+      return {world:5,stage:31};
+    }
+    let resumeStartTrip=-1,resumeStartEntry=-1;
+    function resumeQuest(){
+      if(!window.MQAccount?.accountId()||tripId!==resumeStartTrip||courtEntryToken!==resumeStartEntry||play.hidden||quizActive)return;
+      let checkpoint=null;
+      try{
+        const id=localStorage.getItem(window.MQAccount.progressKey()+'-position');
+        checkpoint=challenges.find(c=>c.id===id)?.stage??null;
+      }catch(_){}
+      const done=new Set(challenges.filter(c=>isChallengeCompleted(c.stage)).map(c=>c.stage));
+      const target=chooseResumeStage(done,checkpoint);
+      if(!target)return;
+      const {world,stage}=target;
+      stop();oath.hidden=true;play.hidden=true;mobileStart.hidden=true;
+      play.disabled=true;mobileStart.disabled=true;
+      if(world===1){
+        currentStage=stage;
+        const pos=stage===1?firstTrial:stage===2?{left:'49.5%',top:'32.4%'}:fractionPath[fractionPath.length-1];
+        hero.style.left=pos.left;hero.style.top=pos.top;faceHero(6);
+        arrival.hidden=false;updateArrival();startTrial.focus({preventScroll:true});
+      }else{
+        // Les raccourcis existants restent utilisables au retour sur cet appareil.
+        levelTwoDirectAccess=world>=2&&!isChallengeCompleted(3);
+        levelThreeDirectAccess=world>=3&&!worldTwo.modules.every((_,i)=>isChallengeCompleted(i+5));
+        levelFourDirectAccess=world>=4&&!worldThreeA.modules.every((_,i)=>isChallengeCompleted(i+12));
+        levelFiveDirectAccess=world>=5&&!worldFour.modules.every((_,i)=>isChallengeCompleted(i+19));
+        cancelCourt();cancelVictory();hideObservatoryEntrance();hideLevelTwoEntrance();hideTransition();
+        setCourtWorld(world);
+        courtAt=stage-courtBase+1;currentStage=stage;
+        arrival.hidden=true;courtScreen.hidden=false;courtTrial.hidden=true;
+        document.getElementById('courtComplete').hidden=true;
+        Object.assign(courtHero.style,courtPosition(courtPoints[courtAt]));courtRest(6);
+        courtArrival();requestAnimationFrame(courtFit);
+      }
+      rememberQuestPosition(stage);
+    }
+    window.MQAccount?.attach({resume:resumeQuest,apply(ids,reset){
       if(reset){
         sessionToken++;stopQuizTimers();quizActive=false;closeCalculator();calcToggle.hidden=true;
         quizScreen.hidden=true;resultsArea.hidden=true;questionArea.hidden=false;document.body.style.overflow='';
+        courtEntryToken++;clearTimeout(flightTimer);flightPanel.hidden=true;sailing=false;
         cancelCourt();cancelVictory();hideObservatoryEntrance();courtScreen.hidden=true;courtTrial.hidden=true;document.getElementById('courtComplete').hidden=true;
         levelTwoDirectAccess=false;levelThreeDirectAccess=false;levelFourDirectAccess=false;levelFiveDirectAccess=false;setCourtWorld(2);backToStart();
+        resumeStartTrip=tripId;resumeStartEntry=courtEntryToken;
       }
       const known=new Set(challenges.map(c=>c.id));
       if(ids===null){try{ids=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'[]')}catch(_){ids=[]}}
