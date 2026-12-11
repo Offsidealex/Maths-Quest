@@ -52,5 +52,12 @@
     "racine",
     "pyth_verif",
     "pyth_hyp"
+  ],
+  "level6_planned": [
+    "effectif_total",
+    "pourcentages",
+    "mult_frac",
+    "geo_echelle",
+    "geo_angles"
   ]
 }

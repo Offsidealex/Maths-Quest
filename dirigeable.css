@@ -24,3 +24,18 @@
 @keyframes airshipDeparts{0%,28%{transform:none}to{transform:translate(135%,-112%) scale(.65)}}
 @keyframes cloudCover{from{opacity:1}55%{filter:brightness(1.65)}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){#voyagePort *{animation:none}}
+
+#portFrame{container-type:inline-size;background-image:url(assets/port-ateliers.webp)}
+#portWorkshops,#portWorkshops svg{position:absolute;inset:0;width:100%;height:100%}
+#quayPath{stroke:#fff2a1;stroke-width:3;stroke-dasharray:4 4;stroke-linecap:round;filter:drop-shadow(0 1px 2px #58350a)}
+#portFrame #quayHero{bottom:auto;transform:translate(-50%,-100%);height:8%;pointer-events:none}
+#portWorkshops .world-map-quests{left:73%;top:14%;width:25%;height:auto;padding:1.4%}
+#portList{padding:0;margin:0;list-style:none}
+#portList button{width:100%;display:flex;align-items:center;gap:.8cqw;text-align:left;background:transparent;color:inherit;border:0;border-top:1px solid #af863c;padding:.6cqw .15cqw;border-radius:0;font:700 1.65cqw/1.1 Georgia,serif}
+#portList small{display:block;font:normal 1.3cqw/1.2 Georgia,serif;margin-top:.18cqw}
+#portList b,#portWorkshops .port-marker{background:radial-gradient(at 35% 20%,#326591,#081e37);color:#fff2c8;border:2px solid #edc46f;border-radius:50%;display:grid;place-items:center}
+#portList b{width:2.6cqw;aspect-ratio:1;flex:none}
+#portWorkshops .port-marker{position:absolute;transform:translate(-50%,-50%);width:3.4%;aspect-ratio:1;padding:0;font:bold 1.8cqw Georgia,serif;box-shadow:0 1px 4px #39220b}
+#portList button[aria-pressed=true]{background:#e5c27e}
+#portWorkshops .port-marker[aria-pressed=true]{outline:2px solid white}
+#voyagePort footer button{font-size:clamp(11px,2vw,16px)}
