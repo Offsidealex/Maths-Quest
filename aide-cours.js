@@ -405,7 +405,22 @@ tableau_prop3:{t:'Tableaux — Niveau 3',r:'<b>Passage à l’unité</b> : on ca
  s:[{c:'3 objets coûtent 12 €. Combien coûtent 7 objets ?',add:[['#u0','hot'],['#v0','hot']]},
   {c:'Passage à l’unité : <mark>1 objet coûte 12 ÷ 3 = 4 €</mark>.',on:['#l1']},
   {c:'Donc 7 objets : <mark>7 × 4 = 28 €</mark>.',on:['#l2'],set:[['#ans','28']],add:[['#v1','hot']]},
-  {c:'Autre méthode, le produit en croix : 7 × 12 ÷ 3 = <mark>28</mark>. Même résultat !',on:['#l3','#rr']}]}
+  {c:'Autre méthode, le produit en croix : 7 × 12 ÷ 3 = <mark>28</mark>. Même résultat !',on:['#l3','#rr']}]},
+frac_nombre:{t:'Fraction d’un nombre',r:'Divise par le dénominateur, puis multiplie par le numérateur.',
+ b:Q('Les deux tiers de 18')+LN('l1','18 ÷ 3 = 6')+LN('l2','6 × 2 = 12')+RES('12'),
+ s:[{c:'Trouve la valeur d’un tiers.',on:['#l1']},{c:'Prends deux parts.',on:['#l2']},{c:'Résultat <mark>12</mark>',on:['#rr']}]},
+mult_frac:{t:'Multiplication de fractions',r:'Multiplie les numérateurs entre eux et les dénominateurs entre eux.',
+ b:Q('1/2 × 3/4')+LN('l1','1 × 3 = 3')+LN('l2','2 × 4 = 8')+RES('3/8'),
+ s:[{c:'Calcule le numérateur.',on:['#l1']},{c:'Calcule le dénominateur.',on:['#l2']},{c:'Résultat <mark>3/8</mark>',on:['#rr']}]},
+aires:{t:'Aires de figures',r:'Pour un rectangle, multiplie longueur et largeur. Pour un triangle, calcule (base × hauteur) ÷ 2. Pour un disque, calcule π × rayon².',
+ b:Q('Triangle de base 8 cm et de hauteur 5 cm')+LN('l1','8 × 5 = 40')+LN('l2','40 ÷ 2 = 20')+RES('20 cm²'),
+ s:[{c:'Calcule l’aire du rectangle de mêmes dimensions.',on:['#l1']},{c:'Le triangle occupe la moitié de cette aire.',on:['#l2']},{c:'Résultat <mark>20 cm²</mark>',on:['#rr']}]},
+geo_angles:{t:'Angles associés',r:'Deux angles complémentaires font 90° au total. Deux angles supplémentaires font 180°.',
+ b:Q('Quel est le complément de 35° ?')+LN('l1','35° + ? = 90°')+LN('l2','90° − 35° = 55°')+RES('55°'),
+ s:[{c:'Cherche le total à atteindre.',on:['#l1']},{c:'Soustrais l’angle connu.',on:['#l2']},{c:'Résultat <mark>55°</mark>',on:['#rr']}]},
+chaine_rel:{t:'Enchaînements de relatifs',r:'Soustraire un nombre revient à ajouter son opposé.',
+ b:Q('−8 + 5 − (−3)')+LN('l1','−8 + 5 + 3')+LN('l2','−3 + 3 = 0')+RES('0'),
+ s:[{c:'Remplace la soustraction par une addition.',on:['#l1']},{c:'Calcule de gauche à droite.',on:['#l2']},{c:'Résultat <mark>0</mark>',on:['#rr']}]}
 };
 // Alias : la Cour des Savoirs et la Cité des Nuages utilisent les mêmes clés que le catalogue.
 L.add_rel=L.relatifs;L.frac_equiv=L.fractions;L.mult=L.tables;
@@ -483,6 +498,7 @@ function addButton(after,cls,box){
 }
 function setup(){
  const st=document.createElement('style');st.id='mqAideStyle';st.textContent=css;document.head.append(st);
+ if(document.getElementById('help'))return;
  ['courtTrialStart','relativeStart','begin'].forEach(id=>addButton(document.getElementById(id)));
  // Niveau 1 : le bouton « Commencer » est dessiné dans l'image ; l'aide se place juste sous le panneau.
  addButton(document.getElementById('transitionStart'),'mq-aide-float',document.getElementById('transitionViewport'));

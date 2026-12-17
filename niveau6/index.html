@@ -36,7 +36,7 @@ aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:
 <nav><button id="screen">⛶ Plein écran</button><button id="returnMap">↩ Retour à la carte</button><button id="restart">↶ Retour au départ</button><button id="replay">⟳ Rejouer le trajet</button></nav>
 </section>
 </section>
-<button id="back" hidden>Retour au port</button>
+<button id="land" hidden style="bottom:2%;right:38%">Débarquer au Sanctuaire ›</button><button id="back" hidden>Retour au port</button>
 
 <button id="full" style="top:2%;left:1%;right:auto;bottom:auto;font-size:clamp(12px,1.05cqw,20px)" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Plein écran</button></main>
 <link rel="stylesheet" href="quiz.css">
@@ -114,7 +114,7 @@ w=k===0?406-42*u:k===1?450-135*u:204;
 let speed=k===0?u:k===1?1:1-u;
 if(k!==phase){phase=k;title.innerHTML='<small>✦ '+['NIVEAU 6','EN MER','NIVEAU 7'][k]+' ✦</small>'+['Le phare','La traversée','Le Sanctuaire des Marées'][k]}
 title.style.opacity=k===1?0:k===0?clamp(2-t):clamp(t-9.7);
-let label=t>=10.8?'↻ Rejouer':'Passer  ›';if(btn.textContent!==label)btn.textContent=label;
+$('land').hidden=t<10.8;let label=t>=10.8?'↻ Rejouer':'Passer  ›';if(btn.textContent!==label)btn.textContent=label;
 ctx.fillStyle='#021122';ctx.fillRect(0,0,1672,941);
 ctx.save();ctx.globalAlpha=clamp(Math.min(Math.abs(t-2.6),Math.abs(t-8))/.42);
 let z=k===0?1:k===1?1.14:1;
@@ -227,7 +227,8 @@ function quiz(i){
 }
 function depart(){
 busy=true;document.querySelector('aside').style.opacity=0;map.animate([{transform:'scale(1)'},{transform:'scale(1.8)',opacity:0}],{duration:900,transformOrigin:'55% 23%'});setTimeout(()=>{map.hidden=true;busy=false;trip=true;phase=-1;start=performance.now();title.hidden=btn.hidden=back.hidden=false;frame(start)},880)}
-function port(){trip=false;ctx.clearRect(0,0,1672,941);map.hidden=false;title.hidden=btn.hidden=back.hidden=true;document.querySelector('aside').style.opacity=1;show()}
+$('land').onclick=()=>bridge.land();
+function port(){$('land').hidden=true;trip=false;ctx.clearRect(0,0,1672,941);map.hidden=false;title.hidden=btn.hidden=back.hidden=true;document.querySelector('aside').style.opacity=1;show()}
 Promise.all([Marche.ready,...imgs.map(i=>i.decode())]).then(()=>{
 $('bg').src=imgs[4].src;document.querySelector('aside').style.backgroundImage='url('+imgs[5].src+')';map.querySelector('svg').innerHTML=cloudRouteMarkup();
 $('pins').innerHTML=cloudPoints.slice(1,-1).map(([x,y],i)=>'<button aria-label="'+names[i]+'" class="pin" data-i="'+(i+1)+'" style="left:'+x/16.72+'%;top:'+y/9.41+'%">'+(i+1)+'</button>').join('');
@@ -235,4 +236,4 @@ map.style.transformOrigin='55% 23%';map.onclick=e=>{let b=e.target.closest('[dat
 $('test').onclick=()=>{if(!busy)bridge.leave()};
 back.onclick=port;btn.disabled=false;btn.onclick=()=>{let n=performance.now();start=n-start>=finVoyage?n:n-finVoyage};port();if(at)openEntry(at-1)
 }).catch(()=>{btn.textContent='Réessayer le chargement';btn.disabled=false;btn.onclick=()=>location.reload()})
-</script><script src="../aide-cours.js?v=1"></script></html>
+</script><script src="../aide-cours.js?v=2"></script></html>

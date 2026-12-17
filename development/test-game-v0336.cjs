@@ -35,6 +35,24 @@ function app(saved={},motion=false,classe=null){
  port.t.showFlight(true);
  assert.equal(port.document.body.children.at(-1).src,'niveau6/index.html');
  assert.deepEqual(Array.from(port.win.questPort.passed()),[false,false,false,false,false]);
+ port.win.questPort.land();
+ assert.equal(port.win.questPort.world,6);
+ port.document.body.children.at(-1).remove=()=>{};
+ for(let i=0;i<5;i++)port.win.questPort.record(i,8,Array.from({length:10},()=>({elapsed:100})));
+ port.win.questPort.land();
+ assert.equal(port.document.body.children.at(-1).src,'niveau7/index.html');
+ const seven={};
+ vm.runInNewContext(fs.readFileSync('niveau7/sept/ateliers.js','utf8')+';this.list=AM1',seven);
+ const modules7=catalog.filter(m=>m.id.startsWith('niveau7-'));
+ assert.equal(modules7.length,5);
+ assert.deepEqual(Object.keys(seven.list),modules7.map(m=>m.module));
+ for(const m of modules7){
+   assert.equal(seven.list[m.module].title,m.title);
+   assert.equal(seven.list[m.module].gen().length,10);
+ }
+ for(let i=34;i<=38;i++)done.add(i);
+ assert.equal(port.t.chooseResumeStage(done,38).stage,39);
+ console.log('PASS niveau 7, traversée, reprise et cinq ateliers.');
  const am={};vm.runInNewContext(fs.readFileSync('niveau6/ateliers.js','utf8')+';this.list=AM1',am);
  for(const m of port.t.portModules){
    assert.equal(am.list[m.module].title,m.title);
