@@ -3019,7 +3019,7 @@ LEVEL_THREE_MODULES.geo_aire.title='Aires de triangles';LEVEL_THREE_MODULES.geo_
         }, 1400);
       }, 2400);
     }
-    const portModules=MQAccount.modules.filter(m=>m.id.startsWith('niveau6-'));
+    const portModules=(window.MQAccount?.modules||[]).filter(m=>m.id.startsWith('niveau6-'));
     portModules.forEach(({id,title},i)=>{
       challenges.push({id,stage:32+i});
       stageTitles[32+i]=title;
@@ -3032,21 +3032,21 @@ LEVEL_THREE_MODULES.geo_aire.title='Aires de triangles';LEVEL_THREE_MODULES.geo_
     function openPort(position=0){
       clearTimeout(flightTimer);sailing=false;flightPanel.hidden=true;
       closePort();
-      const account=MQAccount.accountId();
+      const account=window.MQAccount.accountId();
       const frame=portFrame=document.createElement('iframe');
       frame.title='Niveau 6 · Le Port des Marées';
       frame.allow='fullscreen';
       frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#021122;z-index:100000';
-      const valid=()=>frame===portFrame&&MQAccount.accountId()===account;
+      const valid=()=>frame===portFrame&&window.MQAccount.accountId()===account;
       window.questPort={
         position, user:document.getElementById('mq-account-user').textContent,
-        key:MQAccount.progressKey()+'-port',
+        key:window.MQAccount.progressKey()+'-port',
         passed:()=>portModules.map((m,i)=>isChallengeCompleted(32+i)),
         arrive(i){if(valid())rememberQuestPosition(32+i)},
         record(i,score,answers){
           if(!valid()||!portModules[i]||answers.length!==10)return;
           if(score>=8)markChallengeCompleted(32+i);
-          MQAccount.record({account,challenge:portModules[i].id,score,answers,
+          window.MQAccount.record({account,challenge:portModules[i].id,score,answers,
             duration:answers.reduce((sum,a)=>sum+a.elapsed,0)});
         },
         leave(){

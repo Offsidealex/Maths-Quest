@@ -1,5 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const raw=fs.readFileSync('index.html','utf8').split('<script>').at(-1).split('</script>')[0];
+const catalog=JSON.parse(fs.readFileSync('index.html','utf8').match(/const MODULES = (.*);/)[1]);
 function app(saved={},motion=false,classe=null){
  let now=0,id=0;const timers=new Map(),els=new Map(),store=new Map(Object.entries(saved));
  class El{
@@ -17,14 +18,29 @@ function app(saved={},motion=false,classe=null){
  function timer(f,ms,interval=false){timers.set(++id,{f,at:now+ms,ms,interval});return id}
  const ctx={document,console,Image:class{},ResizeObserver:class{observe(){}},getComputedStyle:()=>({paddingLeft:'0',paddingRight:'0',paddingTop:'0',paddingBottom:'0'}),performance:{now:()=>now},setTimeout:(f,t)=>timer(f,t),clearTimeout:i=>timers.delete(i),setInterval:(f,t)=>timer(f,t,true),clearInterval:i=>timers.delete(i),requestAnimationFrame:f=>timer(()=>f(now),16),cancelAnimationFrame:i=>timers.delete(i),localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)}};
  ctx.window={matchMedia:q=>({matches:q.includes('prefers-reduced-motion')&&!motion}),addEventListener(){},innerHeight:790,innerWidth:1366};
- if(classe)ctx.window.MQAccount={className:()=>classe,accountId:()=>null,attach(){}};
- let source=raw.replace('  })();',`window.test={start,continueQuest,showTransition,returnFromTransition,showQuiz,gradeAnswer,closeQuiz,continueToSecond,continueToThird,continueToBridge,returnFromBridge,backToStart,skipCompletedChallenge,isChallengeCompleted,generateEquivalentFractions,showLevelTwoEntrance,returnToBridge,playLevelTwoEntrance,finishLevelTwoEntrance,get world(){return courtWorld},get moduleKeys(){return courtModules},polynomialEqual,calculatorAvailable,showObservatoryEntrance,hideObservatoryEntrance,finishObservatoryEntrance,setCourtWorld,LEVEL_THREE_MODULES,startVictory,finishVictory,cancelVictory,positionCalculator,calculateExpression,calculatorKey,enterCourt,leaveCourt,moveCourt,showCourtTrial,courtArrival,acceptsAnswer,courtModule,LEVEL_TWO_MODULES,get courtAt(){return courtAt},get stage(){return currentStage},get questions(){return questions},get index(){return questionIndex},get correct(){return correct},get limit(){return questionTime}};\n  })();`);
+ ctx.window.MQAccount={record(){},modules:catalog,progressKey:()=>'maths-quest-completed-challenges-v1',className:()=>classe,accountId:()=>null,attach(){}};
+ let source=raw.replace('  })();',`window.test={portModules,chooseResumeStage,showFlight,start,continueQuest,showTransition,returnFromTransition,showQuiz,gradeAnswer,closeQuiz,continueToSecond,continueToThird,continueToBridge,returnFromBridge,backToStart,skipCompletedChallenge,isChallengeCompleted,generateEquivalentFractions,showLevelTwoEntrance,returnToBridge,playLevelTwoEntrance,finishLevelTwoEntrance,get world(){return courtWorld},get moduleKeys(){return courtModules},polynomialEqual,calculatorAvailable,showObservatoryEntrance,hideObservatoryEntrance,finishObservatoryEntrance,setCourtWorld,LEVEL_THREE_MODULES,startVictory,finishVictory,cancelVictory,positionCalculator,calculateExpression,calculatorKey,enterCourt,leaveCourt,moveCourt,showCourtTrial,courtArrival,acceptsAnswer,courtModule,LEVEL_TWO_MODULES,get courtAt(){return courtAt},get stage(){return currentStage},get questions(){return questions},get index(){return questionIndex},get correct(){return correct},get limit(){return questionTime}};\n  })();`);
  vm.createContext(ctx);vm.runInContext(source,ctx);
  async function flush(){for(let i=0;i<8;i++)await Promise.resolve()}
  async function advance(ms){const until=now+ms;let count=0;await flush();while(true){let first=null;for(const [i,t]of timers)if(t.at<=until&&(!first||t.at<first[1].at))first=[i,t];if(!first)break;if(++count>20000)throw Error('timer loop');const [i,t]=first;now=t.at;if(t.interval)t.at+=t.ms;else timers.delete(i);t.f();await flush()}now=until;await flush()}
- return{t:ctx.window.test,get,advance,store,document};
+ return{win:ctx.window,t:ctx.window.test,get,advance,store,document};
 }
 (async()=>{
+ const port=app();
+ assert.equal(port.t.portModules.length,5);
+ const done=new Set(Array.from({length:31},(_,i)=>i+1));
+ assert.equal(port.t.chooseResumeStage(done,31).stage,32);
+ done.add(32);done.add(33);
+ assert.equal(port.t.chooseResumeStage(done,33).stage,34);
+ port.t.showFlight(true);
+ assert.equal(port.document.body.children.at(-1).src,'niveau6/index.html');
+ assert.deepEqual(Array.from(port.win.questPort.passed()),[false,false,false,false,false]);
+ const am={};vm.runInNewContext(fs.readFileSync('niveau6/ateliers.js','utf8')+';this.list=AM1',am);
+ for(const m of port.t.portModules){
+   assert.equal(am.list[m.module].title,m.title);
+   assert.equal(am.list[m.module].gen().length,10);
+ }
+ console.log('PASS niveau 6 : dirigeable, reprise, cinq séries Activités mentales de dix questions.');
  for(const [classe,seconds] of [['3PM',20],['UPE2A',20],['UE',20],['2TNE1',20],['2TNE2',20],['2TNE3',20],['2REMI1',20],['2REMI2',20],['1CAP',20],[null,20]]){
   const timed=app({},false,classe);
   timed.t.showTransition();
