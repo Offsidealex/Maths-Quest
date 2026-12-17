@@ -1,0 +1,238 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maths Quest • Le Port des Marées</title><link rel="stylesheet" href="entree.css">
+<style>
+body{margin:0;background:#021122;display:grid;place-items:center;height:100dvh}main{position:relative;width:min(100vw,177.77dvh);container-type:inline-size}canvas{display:block;width:100%}main button,main header{background:linear-gradient(#143663f5,#061731f7);color:#fff3c9;border:1px solid #ffc864;box-shadow:0 3px 12px #001427aa,inset 0 0 0 3px #081632,inset 0 0 0 4px #b08442;position:absolute;text-align:center;font-family:Georgia}main button{right:2%;bottom:4%;border-radius:50px;padding:.7em 1.4em;font-size:clamp(14px,1.45cqw,26px);cursor:pointer}button:hover{filter:brightness(1.3)}main header{right:2%;top:6%;width:26%;padding:1.5% 0;border-radius:1cqw;font-size:2.25cqw;text-wrap:balance;transition:opacity .4s}main small{display:block;font: bold 1cqw Arial;letter-spacing:.22em;color:#ffcf77;margin-bottom:.7em}
+</style><main><canvas width="1672" height="941" aria-label="Traversée du Port des Marées au Sanctuaire des Marées"></canvas><header aria-live="polite"></header><button disabled>Chargement…</button><style>
+main{overflow:hidden}#map{overflow:hidden}aside{clip-path:inset(1.6% 1.65% 3% 1.65% round 1cqw)}
+[hidden]{display:none!important}
+#map,#map>svg,#bg{position:absolute;inset:0;width:100%;height:100%}
+#map{font-family:Georgia;color:#43250f}#map button,dialog button{position:static;font-weight:bold;font-size:1.26cqw}
+#map h1,aside{position:absolute;right:2%;width:26%;text-align:center;box-sizing:border-box}
+#map h1{top:3%;margin:0;background:linear-gradient(#124372,#051932);color:#ffe59b;border:3px double #ffcf65;border-radius:1cqw;font-size:2.17cqw;padding:1% 0}
+aside{top:20%;height:63%;background-size:464.4% 196%;background-position:99.1% 41.2%;isolation:isolate;padding:1.65% 2%}
+aside:before{content:'';position:absolute;inset:5% 5% 5%;background:linear-gradient(100deg,#fbe6b4,#ffedc5 40%,#f4d994);z-index:-1}
+h2{font-size:1.96cqw;margin:0 0 .6cqw}
+#map .row{display:grid;grid-template-columns:15% 1fr 16%;align-items:center;text-align:left;width:100%;background:none;color:#402610;box-shadow:none;border:0;border-top:1px solid #c59249;border-radius:0;height:5.05cqw;padding:0;gap:3%}
+.row b,.row em{display:grid;place-items:center;aspect-ratio:1;border:2px solid #d59b37;border-radius:50%;background:radial-gradient(at top,#225990,#041630);color:#fff3b1;font-size:1.6cqw}
+.row em{background:#ffefbd;color:#503518;font: bold 1cqw Arial}
+.row .ok{background:#42822b;color:white}
+.row span{display:block;font:1cqw Arial;margin-top:.25cqw}
+#map .row:hover,#map .current{background:#e2a62b44}
+aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:.7cqw}
+#hero{position:absolute;top:0;left:0;width:4.30622cqw;height:6.99761cqw;transform-origin:50% 95%;will-change:transform;pointer-events:none;filter:drop-shadow(0 3px 3px #31201388)}
+#map .pin{position:absolute;transform:translate(-50%,-50%);background:transparent;box-shadow:none;border:0;color:#603410;font:bold 1.52cqw Georgia;padding:0;width:5%;height:7%}
+#map #go{position:absolute;right:2%;bottom:6%;width:26%;font-size:1.58cqw}
+#map #test,#back{position:absolute;left:2%;right:auto;bottom:2%;font-size:1.08cqw}
+</style>
+<section id="map" hidden><img id="bg" alt=""><svg viewBox="0 0 1672 941"></svg><div id="pins"></div><canvas id="hero" width="72" height="117" role="img" aria-label="Héros"></canvas><h1><small>✦ NIVEAU 6 ✦</small>Le Port des Marées</h1><aside><h2>Quêtes du niveau</h2><div id="rows"></div><footer>Objectif • 80 % à chaque atelier</footer></aside><button id="go"></button><button id="test">← Cité des Nuages</button><section id="entry" hidden aria-label="Entrée de l’atelier">
+<img id="scenery" alt="">
+<div class="frame top brand">Maths Quest<span>L’Académie des Nombres</span></div>
+<div class="frame top level">Niveau 6<span>Le Port des Marées</span></div>
+<div class="frame top guest"><span id="userName">Mode invité</span><span id="place"></span></div>
+<div class="frame sign"><b id="num"></b><span id="topic"></span></div>
+<div id="chalk"></div>
+<svg id="trail" viewBox="0 0 1672 941"><defs><filter id="light"><feGaussianBlur stdDeviation="7"/></filter><path id="road" d="M75 797 Q310 744 520 744 T930 782 Q1160 822 1590 737" fill="none"/></defs><use href="#road" stroke="#ffb400" stroke-width="23" filter="url(#light)"/><use href="#road" stroke="#fff9a1" stroke-width="7"/><path fill="#fffdf0" d="M278 742l39 10-35 17 10-15zM960 772l40 17-41 10 13-13z"/></svg>
+<div class="landing"></div><img id="student" alt="Héros face au tableau" src="dos.png">
+<div class="frame panel"><div id="milestone"></div><div class="stats"><strong>À toi de jouer !</strong>10 questions · <span id="seconds"></span> chacune<br>8 bonnes réponses pour réussir</div><button id="begin">▶ Commencer le défi</button></div>
+<nav><button id="screen">⛶ Plein écran</button><button id="returnMap">↩ Retour à la carte</button><button id="restart">↶ Retour au départ</button><button id="replay">⟳ Rejouer le trajet</button></nav>
+</section>
+</section>
+<button id="back" hidden>Retour au port</button>
+
+<button id="full" style="top:2%;left:1%;right:auto;bottom:auto;font-size:clamp(12px,1.05cqw,20px)" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Plein écran</button></main>
+<link rel="stylesheet" href="quiz.css">
+<dialog class="quiz-screen" id="quiz"><header class="quiz-header">
+      <div class="quiz-brand">
+        <span class="quiz-logo" aria-hidden="true"><svg viewBox="0 0 64 68" width="45" height="48" role="presentation"><path d="M32 3 57 12 55 39Q47 55 32 64 17 55 9 39L7 12Z" fill="#173d79" stroke="#f8d38c" stroke-width="3"/><path d="M32 22Q23 14 15 20V43Q25 38 32 45Q39 38 49 43V20Q40 14 32 22Z" fill="#fff3cd" stroke="#d7b36a" stroke-width="2"/><path d="M32 22V45" fill="none" stroke="#aa8246" stroke-width="2"/><path d="M18 25Q25 23 29 27M35 27Q41 23 46 25M18 31Q24 29 29 33M35 33Q41 29 46 31" fill="none" stroke="#a68a5c" stroke-width="1.5"/></svg></span>
+        <span><strong>Maths Quest</strong><small>L'Académie des Nombres · Niveau 6</small></span>
+      </div>
+      <span class="quiz-stage-label">Le Port des Marées<small>Mode invité</small></span>
+    </header>
+    <div class="quiz-content">
+      <div id="quizQuestions" class="quiz-questions">
+        <button id="quizBack" class="quiz-back" type="button">← Retour à la carte</button>
+        <div class="quiz-summary-head">
+          <div class="quiz-title-wrap">
+            <span class="quiz-icon" aria-hidden="true">⚔</span>
+            <span><small id="questionLabel">QUESTION 1 / 10</small><strong>Tables de multiplication</strong></span>
+          </div>
+          <div class="quiz-score">✓ <span id="quizScore">0</span></div>
+          <div class="quiz-progress"><div id="quizProgressFill"></div></div>
+        </div>
+        <div id="quizCard" class="quiz-card">
+          <div class="timer-ring" role="timer" aria-label="Temps restant par question">
+            <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+              <circle class="timer-back" cx="30" cy="30" r="27"/>
+              <circle id="quizTimerArc" class="timer-front" cx="30" cy="30" r="27"/>
+            </svg>
+            <span id="quizTimerNumber">10</span>
+          </div>
+          <div class="quiz-operation" id="quizOperation" aria-live="off">3 × 4</div>
+          <form id="quizForm" class="quiz-answer-form" autocomplete="off">
+            <label class="sr-only" for="quizAnswer">Ta réponse</label>
+            <div id="yesNo" hidden><button type="button" class="quiz-submit" id="oui">Oui</button><button type="button" class="quiz-submit" id="non">Non</button></div><input type="text" id="quizAnswer" inputmode="numeric" step="1" placeholder="?" aria-describedby="quizFeedback" required>
+            <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>
+            <button id="quizSubmit" class="quiz-submit" type="submit"><span class="btn-laurel" aria-hidden="true">❧</span> Valider <span class="btn-laurel" aria-hidden="true">❧</span></button>
+          </form>
+        </div>
+        <p class="quiz-tip">⚜ Obtiens au moins 8 bonnes réponses pour ouvrir la voie suivante.</p>
+      </div>
+      <div id="quizResults" class="quiz-results" hidden>
+        <h2 id="resultTitle">Bilan de l'épreuve</h2>
+        <div class="result-score" id="resultScore">8 / 10</div>
+        <p id="resultPercent"></p>
+        <p id="resultMessage"></p>
+        <p class="quiz-time-total" id="quizTotalTime"></p>
+        <div id="resultRecap" class="result-recap" tabindex="0" role="region" aria-label="Détail des dix réponses"></div>
+        <div class="quiz-result-actions">
+          <button type="button" id="retryQuiz">↻ Refaire l'épreuve</button>
+          <button type="button" id="finishQuiz">← Retour à la carte</button>
+        </div>
+      </div>
+    </div>
+  
+</dialog>
+<script>
+if(!parent.questPort)location.replace('../index.html');
+</script>
+<script src="marche.js"></script><script src="quiz.js"></script>
+<script src="ateliers.js?v=am1"></script><script>
+const full=document.getElementById('full');full.hidden=!document.fullscreenEnabled;document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'⛶ Quitter le plein écran':'⛶ Plein écran';
+
+const ctx=document.querySelector('canvas').getContext('2d'),btn=document.querySelector('button'),title=document.querySelector('header');
+const imgs=Array.from({length:7},(_,i)=>'art'+i+(i===6?'.png':'.webp')).map(src=>{let i=new Image;i.src=src;return i});
+let start,phase=-1;
+const ponton=Marche.trajet(Marche.courbe([[334,512],[420,638],[684,638],[787,661]]));
+const embarquement=ponton.duree,finVoyage=1000*(embarquement+10.8);
+
+const clamp=x=>Math.min(1,Math.max(0,x)),sin=Math.sin;
+function frame(now){
+if(!trip)return;const elapsed=(now-start)/1000,t=Math.max(0,elapsed-embarquement),k=t<2.6?0:t<8?1:2;
+let u=clamp(k===0?t/2.6:k===1?(t-2.6)/5.4:(t-8)/2.8);
+let x=k===0?909+1010*u*u:k===1?-250+2220*u:195-345*(1-u)**2,
+y=k===0?731+24*u*u:k===1?754-80*u:821+50*(1-u)**2,
+w=k===0?406-42*u:k===1?450-135*u:204;
+let speed=k===0?u:k===1?1:1-u;
+if(k!==phase){phase=k;title.innerHTML='<small>✦ '+['NIVEAU 6','EN MER','NIVEAU 7'][k]+' ✦</small>'+['Le phare','La traversée','Le Sanctuaire des Marées'][k]}
+title.style.opacity=k===1?0:k===0?clamp(2-t):clamp(t-9.7);
+let label=t>=10.8?'↻ Rejouer':'Passer  ›';if(btn.textContent!==label)btn.textContent=label;
+ctx.fillStyle='#021122';ctx.fillRect(0,0,1672,941);
+ctx.save();ctx.globalAlpha=clamp(Math.min(Math.abs(t-2.6),Math.abs(t-8))/.42);
+let z=k===0?1:k===1?1.14:1;
+ctx.drawImage(imgs[k],k===1?-234*u:840*(1-z),941*(1-z),1672*z,941*z);
+if(elapsed<embarquement){
+ const d=ponton.avance(elapsed),[px,py]=ponton.position(d);
+ const saut=clamp((px-684)/103);
+ Marche.sprite(ctx,px<410?1:0,Math.floor(d/25)%4,px,py-28*sin(Math.PI*saut),80,130)
+}
+ctx.translate(x,y+sin(t*3)*w*.009);ctx.scale(w,w);
+function ripple(a,b,r,h,c){ctx.beginPath();ctx.ellipse(a,b,r,h,0,0,7);ctx.fillStyle=c;ctx.fill()}
+ripple(-.04,0,.47,.036,'#001c35aa');
+for(let j=0;j<180;j++){
+let f=(j*.618+t*1.1)%1;
+ripple(.28-f*(.7+speed*1.1),(.025+.065*speed*f)*sin(j*322),.022+.035*f,.003,'rgba(188,255,255,'+((1-f)*.67)+')')}
+ctx.rotate(.023*sin(2.6*t));if(elapsed>=embarquement)ctx.drawImage(imgs[6],-.4,-.498,.20,.327);
+ctx.drawImage(imgs[3],-.5,-.916,1,1);ctx.restore();
+requestAnimationFrame(frame)}
+function cloudRouteMarkup(){
+      const line=sentiers.map(r=>'M'+r.map(p=>p.join(',')).join(' L')).join(' ');
+      const circles=cloudPoints.slice(1,-1).map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="32" ry="19" fill="url(#cloudCircleGold)" stroke="#ffc900" stroke-width="8"/><ellipse rx="29" ry="16" fill="none" stroke="#fffbd2" stroke-width="4"/></g>`).join('');
+      return `<defs><radialGradient id="cloudCircleGold"><stop offset="0" stop-color="#fff9bd"/><stop offset=".55" stop-color="#ffe05c"/><stop offset="1" stop-color="#eeb000"/></radialGradient><filter id="cloudRouteGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="${line}" fill="none" stroke="#ffc600" stroke-width="13" opacity=".7" filter="url(#cloudRouteGlow)"/><path d="${line}" fill="none" stroke="#ffd02a" stroke-width="8"/><path d="${line}" fill="none" stroke="#fff6a5" stroke-width="3"/>${circles}`;
+    }
+    
+const $=id=>document.getElementById(id),map=$('map'),hero=$('hero'),go=$('go'),q=$('quiz'),back=$('back');
+const names=['La criée','Le marché','Le moulin','La cartographie','Le phare'],skills=['Critères de divisibilité','Problèmes de conversion','Périmètres de figures','Effectif total sur tableau','Proportionnalité 3'];
+const cloudRoutes=[[[92,852],[216,811],[320,798],[416,789],[503,766],[576,741],[655,710]],[[655,710],[576,741],[503,766],[434,767],[375,757],[337,742],[320,727],[313,695],[310,670],[293,645],[264,608]],[[264,608],[323,613],[371,607],[413,587],[439,554],[451,517],[467,483],[489,457],[528,432]],[[528,432],[590,431],[639,422],[681,405],[704,384],[716,361],[737,341],[772,330]],[[772,330],[823,326],[881,318],[927,307],[950,295],[947,280],[925,264],[900,248],[899,235],[910,222]]];
+const sentiers=cloudRoutes.map(Marche.courbe);
+const cloudPoints=[cloudRoutes[0][0],...cloudRoutes.map(r=>r.at(-1)),[0,0]];
+let at=0,busy=false,trip=false,previewOnly=false,best=[0,0,0,0,0];
+const bridge=parent.questPort;
+$('userName').textContent=bridge.user;
+document.querySelector('.quiz-stage-label small').textContent=bridge.user;
+at=bridge.position;
+function refreshScores(){
+ let stored=[];
+ try{stored=JSON.parse(localStorage.getItem(bridge.key))||[]}catch{}
+ best=bridge.passed().map((ok,i)=>ok?Math.max(8,stored[i]||0):Math.min(7,stored[i]||0));
+}
+refreshScores();
+window.refreshPort=()=>{refreshScores();if(!busy&&!trip)show()};
+function save(){try{localStorage.setItem(bridge.key,JSON.stringify(best))}catch{}}
+function pose(p){Marche.pose(hero,p,imgs[6])}
+function show(){
+let next=best.findIndex(n=>n<8);if(next<0)next=4;
+$('rows').innerHTML=names.map((n,i)=>'<button class="row '+(next===i?'current':'')+'" data-i="'+(i+1)+'"><b>'+(i+1)+'</b><div>'+n+'<span>'+skills[i]+'</span></div><em class="'+(best[i]>=8?'ok':'')+'">'+(best[i]>=8?'✓':best[i]+'/10')+'</em></button>').join('');
+for(const b of map.querySelectorAll('[data-i]')){
+ const locked=+b.dataset.i>next+1;
+ b.disabled=locked;b.style.opacity=locked?'.65':'1';
+ if(locked)b.title="Valide d’abord l’atelier précédent";
+}
+go.textContent=best.every(n=>n>=8)?'Embarquer au phare  ›':'Jouer • '+names[next];go.onclick=()=>visit(next+1,best.every(n=>n>=8));pose(cloudPoints[at]);save()}
+const entrance=$('entry');
+const scenes=[
+ [29.2,51.4,60,'<span style="font-size:1.75cqw">348 est divisible<br>par 3 ?</span>'],
+ [30.1,45,68,'2,5 m = ? cm'],
+ [34.7,48.7,64,'<svg viewBox="0 0 200 122" aria-label="Rectangle de 8 cm sur 3 cm, quel est le périmètre ?"><path d="M22 30H144V90H22Z" stroke="ivory" stroke-width="3" fill="none"/><g fill="ivory" font-size="24"><text x="60" y="23">8 cm</text><text x="148" y="68" font-size="20">3 cm</text><text x="50" y="117">P = ?</text></g></svg>'],
+ [30.9,46.4,64,'<span style="font-size:2cqw">3 + 5 + 2</span><br>= ?'],
+ [32.3,48,64,'<table aria-label="Tableau de proportionnalité"><tr><td>3</td><td>7</td></tr><tr><td>12</td><td>?</td></tr></table>']
+];
+function closeEntry(){
+ entrance.hidden=true;map.classList.remove('inside');
+ for(const row of $('rows').children)row.removeAttribute('aria-current');
+}
+function openEntry(i){
+ const [x,y,sign,example]=scenes[i];
+ entrance.style.setProperty('--x',x+'%');entrance.style.setProperty('--y',y+'%');entrance.style.setProperty('--sign',sign+'%');
+ $('scenery').src='atelier'+(i+1)+'.webp';$('place').textContent=names[i];$('num').textContent=i+1;$('topic').textContent=skills[i];
+ $('chalk').innerHTML=example;
+ $('milestone').innerHTML=['Première','Deuxième','Troisième','Quatrième','Cinquième'][i]+' épreuve<br>atteinte !';
+ $('seconds').textContent=tempsPort(i)+' s';$('begin').onclick=()=>quiz(i);
+ map.classList.add('inside');entrance.hidden=false;
+ $('rows').children[i].setAttribute('aria-current','true');
+ $('begin').focus({preventScroll:true});
+}
+$('returnMap').onclick=()=>{closeEntry();go.focus({preventScroll:true})};
+$('screen').onclick=()=>full.click();$('screen').hidden=full.hidden;
+document.addEventListener('fullscreenchange',()=>{$('screen').textContent=full.textContent});
+$('restart').onclick=()=>{closeEntry();at=0;show()};
+$('replay').onclick=()=>{const dest=at;closeEntry();at=dest-1;pose(cloudPoints[at]);visit(dest)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!q.open&&!entrance.hidden)closeEntry()});
+async function visit(i,sail=false){
+ if(busy||i<1||i>5||best.slice(0,i-1).some(n=>n<8)||(sail&&!best.every(n=>n>=8)))return;
+ busy=true;closeEntry();
+ const preload=new Image();preload.src='atelier'+i+'.webp';
+ const animation=!matchMedia('(prefers-reduced-motion: reduce)').matches&&hero.animate;
+ if(animation&&at!==i){
+   const routes=sentiers.slice(Math.min(at,i),Math.max(at,i));
+   if(i<at)routes.reverse().forEach((r,j)=>routes[j]=r.slice().reverse());
+   // Marquer le demi-tour à la criée, sans arrêts aux simples virages.
+   let chemin=routes.shift().slice();
+   for(const r of routes){
+     if(chemin.at(-1)===cloudPoints[1]){await Marche.suivre(hero,chemin);chemin=r.slice()}
+     else chemin.push(...r.slice(1))
+   }
+   await Marche.suivre(hero,chemin);
+   await new Promise(resolve=>setTimeout(resolve,240))
+ }
+ at=i;bridge.arrive(i-1);show();busy=false;
+ if(sail)depart();else openEntry(i-1)
+}
+function quiz(i){
+ lancerEpreuve({
+  module:modulesPort[i],secondes:tempsPort(i),titre:skills[i],niveau:6,monde:'Le Port des Marées',
+  consigne:['','','Calcule le périmètre en cm.','Calcule l’effectif total.','Complète le tableau de proportionnalité.'][i],
+  onRetour:()=>{closeEntry();go.focus({preventScroll:true})},
+  onBilan:(score,answers)=>{bridge.record(i,score,answers);best[i]=Math.max(best[i],score);show();return best.every(n=>n>=8)},
+  onSuite:win=>{if(win)visit(5,true);else go.click()}
+ })
+}
+function depart(){
+busy=true;document.querySelector('aside').style.opacity=0;map.animate([{transform:'scale(1)'},{transform:'scale(1.8)',opacity:0}],{duration:900,transformOrigin:'55% 23%'});setTimeout(()=>{map.hidden=true;busy=false;trip=true;phase=-1;start=performance.now();title.hidden=btn.hidden=back.hidden=false;frame(start)},880)}
+function port(){trip=false;ctx.clearRect(0,0,1672,941);map.hidden=false;title.hidden=btn.hidden=back.hidden=true;document.querySelector('aside').style.opacity=1;show()}
+Promise.all([Marche.ready,...imgs.map(i=>i.decode())]).then(()=>{
+$('bg').src=imgs[4].src;document.querySelector('aside').style.backgroundImage='url('+imgs[5].src+')';map.querySelector('svg').innerHTML=cloudRouteMarkup();
+$('pins').innerHTML=cloudPoints.slice(1,-1).map(([x,y],i)=>'<button aria-label="'+names[i]+'" class="pin" data-i="'+(i+1)+'" style="left:'+x/16.72+'%;top:'+y/9.41+'%">'+(i+1)+'</button>').join('');
+map.style.transformOrigin='55% 23%';map.onclick=e=>{let b=e.target.closest('[data-i]');if(b)visit(+b.dataset.i)};
+$('test').onclick=()=>{if(!busy)bridge.leave()};
+back.onclick=port;btn.disabled=false;btn.onclick=()=>{let n=performance.now();start=n-start>=finVoyage?n:n-finVoyage};port();if(at)openEntry(at-1)
+}).catch(()=>{btn.textContent='Réessayer le chargement';btn.disabled=false;btn.onclick=()=>location.reload()})
+</script></html>

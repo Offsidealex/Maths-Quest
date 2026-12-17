@@ -4,9 +4,9 @@ Jeu de mathématiques pour les élèves, avec six niveaux mêlant calcul, fracti
 
 🎮 [Jouer à Maths Quest](https://offsidealex.github.io/Maths-Quest/)
 
-## Version publique 0.3.87
+## Version publique 0.3.88
 
-Les niveaux 1 à 5 sont jouables. Le niveau 6 est accessible en aperçu après le voyage en dirigeable. Chaque épreuve comporte dix questions ; huit bonnes réponses permettent de poursuivre. Les niveaux se débloquent dans l’ordre de progression. Les raccourcis de changement de niveau réservés au développement sont retirés.
+Les niveaux 1 à 6 sont jouables. Le dirigeable rejoint le Port des Marées. Après les cinq ateliers du port, le héros embarque au phare pour le Sanctuaire des Marées (aperçu du niveau 7). Chaque épreuve comporte dix questions ; huit bonnes réponses permettent de poursuivre. Les niveaux se débloquent dans l’ordre de progression. Les raccourcis de changement de niveau réservés au développement sont retirés.
 
 La connexion utilise le compte Activités mentales. La classe UE est disponible dans la liste des classes. Le mode invité permet également de jouer.
 
@@ -16,9 +16,8 @@ La connexion utilise le compte Activités mentales. La classe UE est disponible 
 2. La Cour des Savoirs
 3. L’Observatoire royal
 4. La Forge des Nombres
-
 5. La Cité des Nuages
-6. Le Port des Marées (aperçu)
+6. Le Port des Marées
 
 ## Publication
 
