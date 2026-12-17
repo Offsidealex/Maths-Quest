@@ -185,7 +185,7 @@ function openEntry(i){
  $('scenery').src='atelier'+(i+1)+'.webp';$('place').textContent=names[i];$('num').textContent=i+1;$('topic').textContent=skills[i];
  $('chalk').innerHTML=example;
  $('milestone').innerHTML=['Première','Deuxième','Troisième','Quatrième','Cinquième'][i]+' épreuve<br>atteinte !';
- $('seconds').textContent=tempsPort(i)+' s';$('begin').onclick=()=>quiz(i);
+ $('seconds').textContent=tempsPort(i)+' s';$('begin').onclick=()=>quiz(i);window.MQAideKey=Object.keys(AM1)[i];
  map.classList.add('inside');entrance.hidden=false;
  $('rows').children[i].setAttribute('aria-current','true');
  $('begin').focus({preventScroll:true});
@@ -235,4 +235,4 @@ map.style.transformOrigin='55% 23%';map.onclick=e=>{let b=e.target.closest('[dat
 $('test').onclick=()=>{if(!busy)bridge.leave()};
 back.onclick=port;btn.disabled=false;btn.onclick=()=>{let n=performance.now();start=n-start>=finVoyage?n:n-finVoyage};port();if(at)openEntry(at-1)
 }).catch(()=>{btn.textContent='Réessayer le chargement';btn.disabled=false;btn.onclick=()=>location.reload()})
-</script></html>
+</script><script src="../aide-cours.js?v=1"></script></html>
