@@ -10,6 +10,12 @@ Les niveaux 1 à 6 sont jouables. Le dirigeable rejoint le Port des Marées. Apr
 
 La connexion utilise le compte Activités mentales. La classe UE est disponible dans la liste des classes. Le mode invité permet également de jouer.
 
+## Aide aux épreuves
+
+Chaque épreuve propose un bouton **📜 Aide** à côté de « Commencer le défi ». Il ouvre un rappel de cours animé : la règle, puis un exemple résolu diapo par diapo. L’élève avance lui-même (flèches, points, glisser du doigt ou clavier) et l’aide reste facultative : le chrono ne démarre qu’avec « Commencer le défi ».
+
+Les 34 rappels (niveaux 1 à 6) sont dans `aide-cours.js`. Le test `development/test-aide-cours.cjs` vérifie que chaque épreuve du jeu a son rappel.
+
 ## Niveaux
 
 1. Les bases de l’Académie

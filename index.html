@@ -3177,7 +3177,10 @@ LEVEL_THREE_MODULES.geo_aire.title='Aires de triangles';LEVEL_THREE_MODULES.geo_
       setMapStatus();updateChallengeChoices();if(!arrival.hidden)updateArrival();
       if(!courtTrial.hidden){const done=isChallengeCompleted();document.getElementById('courtTrialPass').hidden=!done;document.getElementById('courtTrialStart').textContent=done?'Rejouer':'▶ Commencer le défi'}
     }});
+    // Aide : indique au module aide-cours.js quelle épreuve est en cours.
+    window.MQAide={key:()=>currentStage<=3?['tables','relatifs','fractions'][currentStage-1]:courtModules[currentStage-courtBase]};
   })();
   </script>
+<script src="aide-cours.js?v=1"></script>
 </body>
 </html>

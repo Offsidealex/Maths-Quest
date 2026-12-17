@@ -18,6 +18,8 @@ jobs:
           persist-credentials: false
       - name: Tester les défis, la progression et les transitions
         run: node development/test-game-v0336.cjs
+      - name: Vérifier les rappels de cours (bouton Aide)
+        run: node development/test-aide-cours.cjs
       - name: Vérifier le fichier HTML du jeu
         run: |
           test -s index.html
