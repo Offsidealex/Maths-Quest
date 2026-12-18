@@ -43,6 +43,30 @@ function app(saved={},motion=false,classe=null){
  assert.equal(port.document.body.children.at(-1).src,'niveau7/index.html');
  const seven={};
  vm.runInNewContext(fs.readFileSync('niveau7/sept/ateliers.js','utf8')+';this.list=AM1',seven);
+ // Examiner les deux banques complètes avant le tirage des dix questions.
+ function pool(m){
+   let questions;
+   vm.runInNewContext('({'+m.gen.toString()+'}).gen()',{shuffle(p){questions=Array.from(p)}});
+   return questions;
+ }
+ const triangles5=new Set(pool(port.t.LEVEL_THREE_MODULES.geo_aire).map(q=>q.html.match(/\d+/g).slice(0,2).map(Number).sort((a,b)=>a-b).join('x')));
+ const triangles7=pool(seven.list.aires).filter(q=>q.html.startsWith('Triangle'));
+ assert.equal(triangles7.length,5);
+ for(const q of triangles7){
+   const [b,h]=q.html.match(/\d+/g).map(Number);
+   assert(!triangles5.has([b,h].sort((a,b)=>a-b).join('x')),q.html);
+   assert.equal(q.ans,b*h/2);
+ }
+ for(let i=0;i<100;i++){
+   const products=port.t.LEVEL_THREE_MODULES.mult_rel.gen();
+   assert.equal(new Set(products.map(q=>q.html)).size,10);
+   for(const q of products){
+     const [a,b]=q.html.replace(/[()]/g,'').replace(/−/g,'-').split(' × ').map(Number);
+     assert(a<0||b<0,q.html);
+     assert.equal(a*b,q.ans);
+   }
+ }
+ console.log('PASS 1 000 produits avec facteur négatif et aires de triangles distinctes.');
  const modules7=catalog.filter(m=>m.id.startsWith('niveau7-'));
  assert.equal(modules7.length,5);
  assert.deepEqual(Object.keys(seven.list),modules7.map(m=>m.module));
