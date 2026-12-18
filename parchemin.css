@@ -1,0 +1,87 @@
+/* Parchemin commun de Maths Quest. Le cadre réutilise le décor original du jeu.
+   Pour les nouveaux niveaux : .mq-parchemin > h2 + .mq-quest-rows + footer.
+   Les coordonnées du héros, les trajets et la logique de déblocage sont indépendants. */
+.mq-parchemin.mq-parchemin {
+  box-sizing:border-box;
+  container-type:inline-size;
+  isolation:isolate;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:0;
+  padding:1.45cqw 1.3cqw 1.5cqw;
+  background:#eac67e url('niveau6/art5.webp') no-repeat 98.8% 40.9% / 477.7% 205% !important;
+  border:0;
+  border-radius:.72cqw;
+  clip-path:none;
+  color:#42270e;
+  font-family:Georgia,'Times New Roman',serif;
+  text-align:center;
+  box-shadow:0 .25cqw .65cqw #23160866;
+}
+.mq-parchemin.mq-parchemin::before{
+  content:'';position:absolute;inset:3.3% 3.5% 2.7%;z-index:-1;
+  background:linear-gradient(100deg,#fff1ce 0%,#f9e3ad 58%,#f6d990 100%);
+  box-shadow:inset 0 0 .45cqw #bf8d3c44;
+  pointer-events:none;
+}
+.mq-parchemin.mq-parchemin h2{
+  margin:0;padding:0 0 2.5%;font:700 8.5cqw/1.1 Georgia,serif;
+  text-align:center;color:#42270e;
+}
+.mq-parchemin.mq-parchemin .trial-groups,
+.mq-parchemin.mq-parchemin .court-quest-row{display:none!important}
+.mq-parchemin .mq-quest-rows{
+  display:grid;grid-auto-rows:minmax(0,1fr);height:100%;min-height:0;
+}
+.mq-parchemin.mq-parchemin .mq-quest-row,
+#map .mq-parchemin .row{
+  box-sizing:border-box;display:grid;grid-template-columns:15% minmax(0,1fr) 16%;
+  gap:3%;align-items:center;text-align:left;width:100%;height:auto;min-height:0;
+  border:0;border-top:1px solid #b98a46;border-radius:0;
+  padding:1.2% 0;margin:0;color:#42270e;background:none;box-shadow:none;
+  font:700 6.1cqw/1.06 Georgia,serif;
+}
+.mq-parchemin .mq-quest-row>b,.mq-parchemin .row>b,
+.mq-parchemin .mq-quest-score,.mq-parchemin .row>em{
+  box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;display:grid;place-items:center;
+  border:1.5px solid #c9973e;border-radius:50%;margin:0;
+  background:radial-gradient(ellipse at 34% 15%,#286497,#073052 62%,#061a34);
+  color:#fff5be;font:700 7.4cqw/1 Georgia,serif;
+  box-shadow:inset 0 0 .55cqw #00142b55;
+}
+.mq-parchemin .mq-quest-score,.mq-parchemin .row>em{
+  background:#fff0c1;color:#4b3316;font:700 4.2cqw/1 Arial,sans-serif;box-shadow:none;
+}
+.mq-parchemin .mq-quest-score.ok,.mq-parchemin .row>em.ok{
+  background:#43882f;color:#fff;font-size:5.7cqw;
+}
+.mq-parchemin .mq-quest-row>div,.mq-parchemin .row>div{min-width:0;overflow-wrap:break-word}
+.mq-parchemin .mq-quest-row>div>span,.mq-parchemin .row>div>span{
+  display:block;margin:.7cqw 0 0;color:#50361b;font:400 4.35cqw/1.12 Arial,sans-serif;
+  overflow-wrap:break-word;hyphens:auto;
+}
+.mq-parchemin.mq-parchemin .mq-quest-row.current,#map .mq-parchemin .row.current,
+#map .mq-parchemin .row:not(:disabled):hover{background:#e8bc5c66}
+#map .mq-parchemin .row:focus-visible{outline:2px solid #155c98;outline-offset:-2px}
+.mq-parchemin.mq-parchemin>p,.mq-parchemin.mq-parchemin>footer{
+  border-top:1px solid #b98a46;padding:3% 0 0;margin:0;
+  font:700 4.9cqw/1.14 Georgia,serif;color:#42270e;text-align:center;
+}
+/* Cartes principales : 3 à 7 ateliers et toujours les mêmes proportions.
+   La largeur accrue reste dans la zone droite, en dehors des haltes. */
+#scene .mq-parchemin{left:81.4%;width:17.9%;top:22%;height:43%;padding:1.15cqw 1cqw}
+#transitionViewport .mq-parchemin{left:78.5%;width:20.9%;top:20%;height:51%;padding:1.2cqw 1.1cqw}
+#courtScreen .world-map-quests.mq-parchemin{left:77%;right:auto;width:22%;top:17.5%;height:68%;padding:1.3cqw 1.2cqw}
+#courtScreen.cloud-map .world-map-quests.mq-parchemin{left:79%;width:20.3%;top:16.5%;height:65%;padding:1.1cqw 1cqw}
+#courtTrial .court-quests.mq-parchemin{left:78%;width:21%;top:18%;height:68%;padding:1.1cqw 1.05cqw}
+/* Six et sept lignes : légère adaptation des tailles, sans changer l'apparence. */
+.mq-parchemin.mq-parchemin[data-ateliers="6"] .mq-quest-row,
+.mq-parchemin.mq-parchemin[data-ateliers="7"] .mq-quest-row{font-size:4.7cqw;line-height:1.06;padding:.4% 0}
+.mq-parchemin[data-ateliers="6"] .mq-quest-row>div>span,
+.mq-parchemin[data-ateliers="7"] .mq-quest-row>div>span{font-size:3.9cqw;margin:.4cqw 0 0}
+.mq-parchemin[data-ateliers="6"] .mq-quest-row>b,
+.mq-parchemin[data-ateliers="7"] .mq-quest-row>b{font-size:6.5cqw}
+#map .mq-parchemin {top:20%;height:63%;width:26%;right:2%;padding:1.7cqw 1.65cqw 1.9cqw}
+#map .mq-parchemin .row:disabled{cursor:default}
+/* Priorité sur les anciennes tailles propres aux cartes Observatoire/Nuages. */
+#courtScreen .mq-parchemin h2,#courtTrial .mq-parchemin h2{font-size:8.5cqw;line-height:1.1;margin:0;padding:0 0 2.5%}

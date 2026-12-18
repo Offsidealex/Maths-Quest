@@ -26,6 +26,26 @@ function app(saved={},motion=false,classe=null){
  return{win:ctx.window,t:ctx.window.test,get,advance,store,document};
 }
 (async()=>{
+ // Le parchemin individuel ne modifie ni les seuils ni les identifiants de progression.
+ const parchment=app({'maths-quest-completed-challenges-v1':JSON.stringify(['tables','niveau2-etendue','niveau3-moyenne'])});
+ const academyRows=parchment.get('academyQuestRows').children;
+ assert.equal(academyRows.length,3);assert.equal(academyRows[0].children[2].textContent,'✓');
+ assert.equal(academyRows[1].children[2].textContent,'0/10');assert(academyRows[1].className.includes('current'));
+ assert.equal(parchment.get('transitionQuestRows').children.length,3);
+ for(const [world,count] of [[2,6],[3,7],[4,6],[5,7]]){
+   parchment.t.setCourtWorld(world);parchment.t.courtArrival();
+   assert.equal(parchment.get('worldQuestRows').children.length,count);
+   assert.equal(parchment.get('trialQuestRows').children.length,count);
+   assert.equal(parchment.get('worldQuestRows').children[0].children[0].textContent,'1');
+ }
+ // Vérification du cache d'affichage invité avec le module de compte réel.
+ const scoreStore=new Map();const scoreCtx={window:{addEventListener(){}},document:{addEventListener(){}},localStorage:{getItem:k=>scoreStore.get(k)||null,setItem:(k,v)=>scoreStore.set(k,v)}};
+ const script=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0];vm.runInNewContext(script,scoreCtx);
+ const api=scoreCtx.window.MQAccount,answers=Array.from({length:10},()=>({}));
+ api.record({account:null,challenge:'tables',score:7,answers});api.record({account:null,challenge:'tables',score:4,answers});
+ assert.equal(api.bestScore('tables'),7);api.record({account:'other-account',challenge:'tables',score:10,answers});
+ assert.equal(api.bestScore('tables'),7);assert.equal(api.bestScore('fractions'),0);
+ console.log('PASS parchemin commun : ateliers individuels, coches, surbrillance et meilleur score sans mélange des comptes.');
  const port=app();
  assert.equal(port.t.portModules.length,5);
  const done=new Set(Array.from({length:31},(_,i)=>i+1));

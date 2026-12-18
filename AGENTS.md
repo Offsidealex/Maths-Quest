@@ -11,3 +11,5 @@ Préférence explicite de l’utilisateur, à appliquer à tous les niveaux actu
 - Pour chaque nouveau niveau, mélanger les catégories du catalogue Activités mentales et choisir des identifiants de modules absents des niveaux précédents. Vérifier et actualiser docs/inventaire-exercices.json.
 
 - Garder le bandeau du jeu, du niveau et du compte au-dessus des cartes, hors du décor, pour tous les niveaux.
+
+- Pour tous les niveaux actuels et futurs, réutiliser `parchemin.css` : cadre doré illustré, titre « Quêtes du niveau », une ligne par atelier (numéro bleu et or, nom, thème, meilleur score sur 10 ou coche verte dès 8/10), surbrillance du prochain atelier. Adapter seulement la hauteur au nombre d’ateliers. Conserver les règles de déblocage, les identifiants de sauvegarde et les décors.
