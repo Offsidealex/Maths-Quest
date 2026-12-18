@@ -1,0 +1,30 @@
+#gate{position:absolute;inset:0;z-index:10;background:#031931}
+#mode{font:bold 1.07cqw Georgia;bottom:2%;right:32%}
+#map #test{left:1%;font-size:1.04cqw}
+#map .pin{right:auto;bottom:auto}
+#map .pin:hover:enabled{color:#052d6b;text-shadow:0 0 .45cqw white}
+#map #hero{z-index:1}
+#map.inside #hero{display:none}
+#map.inside .row{pointer-events:none}
+#map .row span{font-size:1.04cqw}
+#map.inside aside .row span{font-size:.87cqw}
+#map .row em{font-style:normal}
+#map h1,#map aside,#map #go{filter:drop-shadow(0 .4cqw .65cqw #01112699)}
+#map #go:hover{filter:brightness(1.3)}
+#map #go{bottom:5.2%}
+#quizAnswer{max-width:90vw}
+#map .pin:disabled{opacity:1}
+#map .pin.won{font-weight:bold}
+#map .pin.won:after{content:'✓';position:absolute;right:-2%;top:1%;background:#277040;color:white;border:1px solid #fff3ae;border-radius:100%;width:1.4cqw;height:1.4cqw;font:1.1cqw Arial}
+#other{bottom:2%;left:34%;right:auto;font:bold 1.07cqw Georgia}
+main:has(.inside) #other,main:has(#gate:not([hidden])) #other{display:none}
+#map .row span{font-size:.96cqw}
+#map.inside aside .row span{font-size:.81cqw}
+#map.inside #stand #place{font-size:1.43cqw}
+#map #stand img{filter:drop-shadow(0 .3cqw .38cqw #41280791)}
+#map #test{left:1%;bottom:1.6%}
+#map.inside aside{z-index:5}
+#map .row b{font-size:1.4cqw}
+#quizOperation .blk{color:#164d92}
+#quizOperation .fr{font-size:1.2em}
+#suite{margin-right:1em}

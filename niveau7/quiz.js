@@ -5,7 +5,7 @@ function lancerEpreuve({module,secondes,titre,niveau,monde,consigne,onRetour,onB
  const yn=module.ansType==='yesno',limit=secondes*1000;
  let questions,j,score,log,total,tickId,advance,done;
  function stop(){clearInterval(tickId);clearTimeout(advance)}
- function exit(){stop();dialog.close();onRetour()}
+ function exit(){window.MQCalc.stop();stop();dialog.close();onRetour()}
  dialog.oncancel=e=>{e.preventDefault();exit()};
  el('quizBack').onclick=exit;
  dialog.querySelector('.quiz-brand small').textContent='L’Académie des Nombres · Niveau '+niveau;
@@ -13,7 +13,7 @@ function lancerEpreuve({module,secondes,titre,niveau,monde,consigne,onRetour,onB
  dialog.querySelector('.quiz-title-wrap strong').textContent=titre;
  dialog.setAttribute('aria-label',titre);
  function format(x){if(typeof x==='object')return x.n+'/'+x.d;return String(x).replace('.',',').toUpperCase()}
- function bilan(){
+ function bilan(){window.MQCalc.stop();
   stop();
   const win=onBilan(score,log.map(({item,raw,ok,elapsed})=>({html:item.html.replaceAll('</span><span class="d">','/'),given:raw,ok,elapsed})));
   el('quizQuestions').hidden=true;el('quizResults').hidden=false;
@@ -34,7 +34,7 @@ function lancerEpreuve({module,secondes,titre,niveau,monde,consigne,onRetour,onB
   el('finishQuiz').onclick=()=>{exit();if(win||score>=8)onSuite(win)};
   el('finishQuiz').focus()
  }
- function ask(){
+ function ask(){window.MQCalc.start();
   stop();done=false;
   const item=questions[j],feedback=el('quizFeedback');
   el('questionLabel').textContent='QUESTION '+(j+1)+' / 10';
@@ -70,7 +70,7 @@ function lancerEpreuve({module,secondes,titre,niveau,monde,consigne,onRetour,onB
    if(!timeout&&!yn&&!frac&&!/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(raw.trim())){
     feedback.textContent='Saisis un nombre sans unité.';input.focus();return
    }
-   done=true;stop();total+=Math.min(elapsed,limit);
+   done=true;window.MQCalc.stop();stop();total+=Math.min(elapsed,limit);
    const ok=!timeout&&correctAM(module,item.ans,raw);
    if(ok)score++;
    log.push({item,raw:timeout?'':raw.slice(0,1000),ok,elapsed:Math.round(Math.min(elapsed,limit))});

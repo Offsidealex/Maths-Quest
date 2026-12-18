@@ -1,0 +1,31 @@
+#calculatorToggle[hidden],#calculatorDrawer[hidden]{display:none!important}
+.calculator-launch{margin:0 0 12px 8px;padding:8px 12px;border:2px solid #d5ad65;border-radius:10px;background:linear-gradient(#163e70,#08264b);color:#fff0c8;font:700 14px Georgia,serif;cursor:pointer;min-height:40px}
+.calculator-drawer{position:fixed;z-index:85;right:14px;top:clamp(76px,13dvh,122px);bottom:auto;width:248px;max-height:calc(100dvh - 100px);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:12px;border:2px solid #d2a85e;border-radius:16px;background:linear-gradient(130deg,#fff4d9,#efdab0);box-shadow:0 8px 35px #0008;color:#14345d;font-family:system-ui,sans-serif;color-scheme:light}
+.calculator-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calculator-heading h2{font:700 18px Georgia,serif;margin:0}.calculator-heading button{border:1px solid #c8a561;border-radius:8px;background:#fff5df;color:#153452;min-width:30px;min-height:30px;font-size:20px;cursor:pointer}
+.calculator-display{width:100%;box-sizing:border-box;min-height:46px;border:2px solid #bca777;border-radius:9px;padding:10px;background:#fffdf3;color:#16365d;font:600 20px/1.2 system-ui;text-align:right;margin-bottom:8px}
+.calculator-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.calculator-keys button{min-height:38px;border:1px solid #c5a56a;border-radius:8px;background:linear-gradient(#fffaf0,#ecdcbb);color:#14345b;font:700 18px system-ui;box-shadow:0 2px 2px #5d451d22;cursor:pointer}.calculator-keys button.calc-operator{background:linear-gradient(#27588c,#123963);color:#fff2cf}.calculator-keys button.calc-equals{background:linear-gradient(#39794e,#1b4e31);color:#fff3d7}.calculator-keys button:hover{filter:brightness(1.07)}
+.calculator-copy{width:100%;margin-top:8px;padding:8px 6px;border:1px solid #dbaf61;border-radius:9px;background:linear-gradient(#235a99,#103463);color:#fff1cc;font:700 13px Georgia,serif;cursor:pointer}.calculator-copy:disabled{opacity:.5;cursor:default}.calculator-drawer p{font-size:11px;line-height:1.35;margin:9px 0 0}.calculator-status{min-height:18px;color:#724b19}
+.calculator-drawer button:focus-visible,.calculator-launch:focus-visible,.calculator-display:focus-visible{outline:3px solid #236bc5;outline-offset:2px}
+@media(min-width:960px){.quiz-screen.calculator-open .quiz-content{width:min(550px,calc(100% - 300px));transform:translateX(-135px)}}
+@media(max-width:959px){.calculator-drawer{width:min(248px,calc(100% - 20px));right:10px;bottom:auto;top:76px;max-height:calc(100dvh - 86px)}}
+@media(max-height:500px){.calculator-drawer{top:58px;padding:10px;bottom:6px;max-height:calc(100dvh - 64px)}.calculator-heading{margin-bottom:6px}.calculator-heading h2{font-size:18px}.calculator-display{min-height:40px;font-size:20px;padding:5px;margin-bottom:7px}.calculator-keys{gap:4px}.calculator-keys button{min-height:31px;font-size:18px}.calculator-copy{margin-top:7px;padding:7px}.calculator-drawer p{font-size:11px}}
+.quiz-tools{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;margin-bottom:clamp(4px,.8dvh,10px)}
+.quiz-tools .quiz-back,#calculatorToggle{margin:0;min-height:34px;padding:6px 9px;font-size:clamp(12px,1.8dvh,15px);align-self:stretch}
+#calculatorKey20,#calculatorKey21{grid-column:span 2}
+#calculatorDrawer button{line-height:1.15;letter-spacing:normal;text-shadow:none}
+#calculatorDrawer h2{color:#14345d;text-shadow:none}
+#calculatorDrawer .calculator-heading button{padding:0}
+#calculatorDrawer .calculator-keys button{padding:0}
+@media(max-width:959px){
+ .quiz-screen.calculator-open .quiz-content{margin-bottom:min(346px,48dvh);overflow-y:auto!important}
+ .calculator-open .quiz-questions,.calculator-open .quiz-card{min-height:min-content}
+ #calculatorDrawer{inset:auto 0 0!important;margin:auto;width:min(460px,100%);height:min(346px,48dvh)!important;max-height:none!important;padding:7px 10px}
+ #calculatorDrawer .calculator-heading{float:right;margin:0 0 0 5px}
+ #calculatorDrawer h2,#calculatorDrawer p:last-child{display:none}
+ #calculatorDisplay{width:calc(100% - 40px);min-height:32px;padding:3px 6px;margin-bottom:4px}
+ #calculatorDrawer .calculator-keys{gap:3px}
+ #calculatorDrawer .calculator-keys button{min-height:clamp(28px,4.7dvh,36px)}
+ #calculatorCopy{margin-top:4px;padding:6px}
+ #calculatorStatus{margin:3px 0 0}
+ .calculator-open .quiz-tip{display:none}
+}

@@ -49,7 +49,8 @@ aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:
     </header>
     <div class="quiz-content">
       <div id="quizQuestions" class="quiz-questions">
-        <button id="quizBack" class="quiz-back" type="button">← Retour à la carte</button>
+        <div class="quiz-tools"><button id="quizBack" class="quiz-back" type="button">← Retour à la carte</button>
+        <button id="calculatorToggle" class="calculator-launch" type="button" aria-expanded="false" aria-controls="calculatorDrawer" hidden>▦ Calculatrice</button></div>
         <div class="quiz-summary-head">
           <div class="quiz-title-wrap">
             <span class="quiz-icon" aria-hidden="true">⚔</span>
@@ -90,11 +91,11 @@ aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:
       </div>
     </div>
   
-</dialog>
+<div role="region" id="calculatorDrawer" class="calculator-drawer" hidden aria-labelledby="calculatorTitle"><div class="calculator-heading"><h2 id="calculatorTitle">Calculatrice</h2><button id="calculatorClose" type="button" aria-label="Fermer la calculatrice">×</button></div><label class="sr-only" for="calculatorDisplay">Calcul et résultat</label><input id="calculatorDisplay" class="calculator-display" type="text" readonly value="0" aria-describedby="calculatorStatus" autocomplete="off"><div class="calculator-keys"><button id="calculatorKey0" type="button" aria-label="Effacer tout">C</button><button id="calculatorKey1" type="button" aria-label="Effacer le dernier caractère">⌫</button><button id="calculatorKey2" type="button">(</button><button id="calculatorKey3" type="button">)</button><button id="calculatorKey4" type="button">7</button><button id="calculatorKey5" type="button">8</button><button id="calculatorKey6" type="button">9</button><button id="calculatorKey7" type="button" class="calc-operator">÷</button><button id="calculatorKey8" type="button">4</button><button id="calculatorKey9" type="button">5</button><button id="calculatorKey10" type="button">6</button><button id="calculatorKey11" type="button" class="calc-operator">×</button><button id="calculatorKey12" type="button">1</button><button id="calculatorKey13" type="button">2</button><button id="calculatorKey14" type="button">3</button><button id="calculatorKey15" type="button" class="calc-operator">−</button><button id="calculatorKey16" type="button">0</button><button id="calculatorKey17" type="button">,</button><button id="calculatorKey18" type="button" class="calc-equals">=</button><button id="calculatorKey19" type="button" class="calc-operator">+</button><button type="button" id="calculatorKey20" aria-label="Racine carrée">√</button><button type="button" id="calculatorKey21" aria-label="Carré">x²</button></div><button id="calculatorCopy" class="calculator-copy" type="button" disabled>Reporter le résultat</button><p id="calculatorStatus" class="calculator-status" role="status" aria-live="polite"></p><p><span id="calculatorHint">√ et x² s’appliquent au calcul affiché.</span><br>Le temps continue de s’écouler.</p></div></dialog>
 <script>
 if(!parent.questPort)location.replace('../index.html');
 </script>
-<script src="marche.js"></script><script src="quiz.js"></script>
+<script src="marche.js"></script><link rel="stylesheet" href="../calculatrice.css"><script src="../calculatrice.js"></script><script src="quiz.js"></script>
 <script src="ateliers.js?v=am1"></script><script>
 const full=document.getElementById('full');full.hidden=!document.fullscreenEnabled;document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'⛶ Quitter le plein écran':'⛶ Plein écran';
 

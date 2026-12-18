@@ -1,0 +1,246 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maths Quest • La Vallée du Givre</title><link rel="stylesheet" href="entree.css">
+<style>
+body{margin:0;background:#021122;display:grid;place-items:center;height:100dvh}main{position:relative;width:min(100vw,177.77dvh);container-type:inline-size}canvas{display:block;width:100%}main button,main header{background:linear-gradient(#143663f5,#061731f7);color:#fff3c9;border:1px solid #ffc864;box-shadow:0 3px 12px #001427aa,inset 0 0 0 3px #081632,inset 0 0 0 4px #b08442;position:absolute;text-align:center;font-family:Georgia}main button{right:2%;bottom:4%;border-radius:50px;padding:.7em 1.4em;font-size:clamp(14px,1.45cqw,26px);cursor:pointer}button:hover{filter:brightness(1.3)}main header{right:2%;top:6%;width:26%;padding:1.5% 0;border-radius:1cqw;font-size:2.25cqw;text-wrap:balance;transition:opacity .4s}main small{display:block;font: bold 1cqw Arial;letter-spacing:.22em;color:#ffcf77;margin-bottom:.7em}
+</style><main><div style="aspect-ratio:1672/941"></div><style>
+main{overflow:hidden}#map{overflow:hidden}aside{clip-path:inset(1.6% 1.65% 3% 1.65% round 1cqw)}
+[hidden]{display:none!important}
+#map,#map>svg,#bg{position:absolute;inset:0;width:100%;height:100%}
+#map{font-family:Georgia;color:#43250f}#map button,dialog button{position:static;font-weight:bold;font-size:1.26cqw}
+#map h1,aside{position:absolute;right:2%;width:26%;text-align:center;box-sizing:border-box}
+#map h1{top:3%;margin:0;background:linear-gradient(#124372,#051932);color:#ffe59b;border:3px double #ffcf65;border-radius:1cqw;font-size:2.17cqw;padding:1% 0}
+aside{top:20%;height:63%;background-size:464.4% 196%;background-position:99.1% 41.2%;isolation:isolate;padding:1.65% 2%}
+aside:before{content:'';position:absolute;inset:5% 5% 5%;background:linear-gradient(100deg,#fbe6b4,#ffedc5 40%,#f4d994);z-index:-1}
+h2{font-size:1.96cqw;margin:0 0 .6cqw}
+#map .row{display:grid;grid-template-columns:15% 1fr 16%;align-items:center;text-align:left;width:100%;background:none;color:#402610;box-shadow:none;border:0;border-top:1px solid #c59249;border-radius:0;height:5.05cqw;padding:0;gap:3%}
+.row b,.row em{display:grid;place-items:center;aspect-ratio:1;border:2px solid #d59b37;border-radius:50%;background:radial-gradient(at top,#225990,#041630);color:#fff3b1;font-size:1.6cqw}
+.row em{background:#ffefbd;color:#503518;font: bold 1cqw Arial}
+.row .ok{background:#42822b;color:white}
+.row span{display:block;font:1cqw Arial;margin-top:.25cqw}
+#map .row:hover,#map .current{background:#e2a62b44}
+aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:.7cqw}
+#hero{position:absolute;top:0;left:0;width:4.30622cqw;height:6.99761cqw;transform-origin:50% 95%;will-change:transform;pointer-events:none;filter:drop-shadow(0 3px 3px #31201388)}
+#map .pin{position:absolute;transform:translate(-50%,-50%);background:transparent;box-shadow:none;border:0;color:#603410;font:bold 1.52cqw Georgia;padding:0;width:5%;height:7%}
+#map #go{position:absolute;right:2%;bottom:6%;width:26%;font-size:1.58cqw}
+#map #test,#back{position:absolute;left:2%;right:auto;bottom:2%;font-size:1.08cqw}
+</style>
+<section id="map" hidden><img id="bg" alt=""><svg viewBox="0 0 1672 941"></svg><div id="pins"></div><canvas id="hero" width="72" height="117" role="img" aria-label="Héros"></canvas><h1><small>✦ NIVEAU 8 ✦</small>La Vallée du Givre</h1><aside><h2>Quêtes du niveau</h2><div id="rows"></div><footer>Objectif • 80 % à chaque atelier</footer></aside><button id="go"></button><button id="test">↻ Revoir le portail</button><section id="entry" class="illustrated" hidden aria-label="Entrée de l’atelier">
+<img id="scenery" alt="">
+<div id="stand">
+ <img src="huit/stand.webp" alt="">
+ <b id="num"></b><span id="place"></span><div id="boardExample"></div>
+</div>
+<svg class="strand" viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true">
+ <path id="shore" d="M-5 75 Q151 62 237 57 M342 57 C508 63 638 111 1010 35" stroke="#ffc119" fill="none" stroke-width="8"/>
+
+ <path d="M-5 75 Q151 62 237 57 M342 57 C508 63 638 111 1010 35" stroke="#fff9ba" fill="none" stroke-width="3"/>
+ <path fill="#fffce1" d="M148 55l27 6-25 11 7-10zM480 60l26 11-27 6 8-8zM859 52l27 5-24 12 6-10z"/>
+</svg>
+<div class="landing"></div><img id="student" alt="Héros face à l’atelier" src="../niveau6/dos.png">
+<div class="frame panel">
+ <div id="milestone"></div>
+ <strong id="topic"></strong>
+ <div class="stats">🎯 10 questions<br>⌛ <span id="seconds"></span> chacune</div>
+ <div class="actions"><button id="begin">▶ Commencer le défi</button><button id="skip" hidden>Passer</button></div>
+</div>
+<button id="help">📜 Aide</button>
+<nav><button id="screen">⛶ Plein écran</button><button id="returnMap">↩ Retour à la carte</button><button id="restart">↶ Retour au départ</button><button id="replay">⟳ Rejouer le trajet</button></nav>
+</section>
+</section>
+
+
+<section id="gate" hidden><canvas id="film" width="1672" height="941"></canvas><button id="jump">Passer ›</button></section>
+<button id="mode" hidden></button><button id="full"  style="top:2%;left:1%;right:auto;bottom:auto;font-size:clamp(12px,1.05cqw,20px)" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶ Plein écran</button></main>
+<link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="huit/sanctuaire.css"><link rel="stylesheet" href="decor-atelier.css">
+<link rel="stylesheet" href="huit/ardoise.css">
+<dialog id="hint" aria-labelledby="hintTitle"><strong id="hintTitle"></strong><p id="hintText"></p><form method="dialog"><button>Retour à l’atelier</button></form></dialog>
+<dialog id="victory"><strong>✦ Niveau 8 terminé ✦</strong><p>Tu as réussi les cinq épreuves de la Vallée du Givre.</p><button id="suite">Rejoindre les Jardins suspendus</button><button id="dismiss">Retour à la carte</button></dialog>
+<dialog class="quiz-screen" id="quiz"><header class="quiz-header">
+      <div class="quiz-brand">
+        <span class="quiz-logo" aria-hidden="true"><svg viewBox="0 0 64 68" width="45" height="48" role="presentation"><path d="M32 3 57 12 55 39Q47 55 32 64 17 55 9 39L7 12Z" fill="#173d79" stroke="#f8d38c" stroke-width="3"/><path d="M32 22Q23 14 15 20V43Q25 38 32 45Q39 38 49 43V20Q40 14 32 22Z" fill="#fff3cd" stroke="#d7b36a" stroke-width="2"/><path d="M32 22V45" fill="none" stroke="#aa8246" stroke-width="2"/><path d="M18 25Q25 23 29 27M35 27Q41 23 46 25M18 31Q24 29 29 33M35 33Q41 29 46 31" fill="none" stroke="#a68a5c" stroke-width="1.5"/></svg></span>
+        <span><strong>Maths Quest</strong><small>L'Académie des Nombres · Niveau 8</small></span>
+      </div>
+      <span class="quiz-stage-label">La Vallée du Givre<small>Essai libre</small></span>
+    </header>
+    <div class="quiz-content">
+      <div id="quizQuestions" class="quiz-questions">
+        <div class="quiz-tools"><button id="quizBack" class="quiz-back" type="button">← Retour à la carte</button>
+        <button id="calculatorToggle" class="calculator-launch" type="button" aria-expanded="false" aria-controls="calculatorDrawer" hidden>▦ Calculatrice</button></div>
+        <div class="quiz-summary-head">
+          <div class="quiz-title-wrap">
+            <span class="quiz-icon" aria-hidden="true">⚔</span>
+            <span><small id="questionLabel">QUESTION 1 / 10</small><strong>Tables de multiplication</strong></span>
+          </div>
+          <div class="quiz-score">✓ <span id="quizScore">0</span></div>
+          <div class="quiz-progress"><div id="quizProgressFill"></div></div>
+        </div>
+        <div id="quizCard" class="quiz-card">
+          <div class="timer-ring" role="timer" aria-label="Temps restant par question">
+            <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+              <circle class="timer-back" cx="30" cy="30" r="27"/>
+              <circle id="quizTimerArc" class="timer-front" cx="30" cy="30" r="27"/>
+            </svg>
+            <span id="quizTimerNumber">10</span>
+          </div>
+          <div class="quiz-operation" id="quizOperation" aria-live="off">3 × 4</div>
+          <form id="quizForm" class="quiz-answer-form" autocomplete="off">
+            <label class="sr-only" for="quizAnswer">Ta réponse</label>
+            <div id="yesNo" hidden><button type="button" class="quiz-submit" id="oui">Oui</button><button type="button" class="quiz-submit" id="non">Non</button></div><input type="text" id="quizAnswer" inputmode="numeric" step="1" placeholder="?" aria-describedby="quizFeedback" required>
+            <div id="fraction" hidden><input id="den" inputmode="numeric" placeholder="?" aria-label="Dénominateur" required disabled></div>
+            <div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>
+            <button id="quizSubmit" class="quiz-submit" type="submit"><span class="btn-laurel" aria-hidden="true">❧</span> Valider <span class="btn-laurel" aria-hidden="true">❧</span></button>
+          </form>
+        </div>
+        <p class="quiz-tip">⚜ Obtiens au moins 8 bonnes réponses pour ouvrir la voie suivante.</p>
+      </div>
+      <div id="quizResults" class="quiz-results" hidden>
+        <h2 id="resultTitle">Bilan de l'épreuve</h2>
+        <div class="result-score" id="resultScore">8 / 10</div>
+        <p id="resultPercent"></p>
+        <p id="resultMessage"></p>
+        <p class="quiz-time-total" id="quizTotalTime"></p>
+        <div id="resultRecap" class="result-recap" tabindex="0" role="region" aria-label="Détail des dix réponses"></div>
+        <div class="quiz-result-actions">
+          <button type="button" id="retryQuiz">↻ Refaire l'épreuve</button>
+          <button type="button" id="finishQuiz">← Retour à la carte</button>
+        </div>
+      </div>
+    </div>
+  
+<div role="region" id="calculatorDrawer" class="calculator-drawer" hidden aria-labelledby="calculatorTitle"><div class="calculator-heading"><h2 id="calculatorTitle">Calculatrice</h2><button id="calculatorClose" type="button" aria-label="Fermer la calculatrice">×</button></div><label class="sr-only" for="calculatorDisplay">Calcul et résultat</label><input id="calculatorDisplay" class="calculator-display" type="text" readonly value="0" aria-describedby="calculatorStatus" autocomplete="off"><div class="calculator-keys"><button id="calculatorKey0" type="button" aria-label="Effacer tout">C</button><button id="calculatorKey1" type="button" aria-label="Effacer le dernier caractère">⌫</button><button id="calculatorKey2" type="button">(</button><button id="calculatorKey3" type="button">)</button><button id="calculatorKey4" type="button">7</button><button id="calculatorKey5" type="button">8</button><button id="calculatorKey6" type="button">9</button><button id="calculatorKey7" type="button" class="calc-operator">÷</button><button id="calculatorKey8" type="button">4</button><button id="calculatorKey9" type="button">5</button><button id="calculatorKey10" type="button">6</button><button id="calculatorKey11" type="button" class="calc-operator">×</button><button id="calculatorKey12" type="button">1</button><button id="calculatorKey13" type="button">2</button><button id="calculatorKey14" type="button">3</button><button id="calculatorKey15" type="button" class="calc-operator">−</button><button id="calculatorKey16" type="button">0</button><button id="calculatorKey17" type="button">,</button><button id="calculatorKey18" type="button" class="calc-equals">=</button><button id="calculatorKey19" type="button" class="calc-operator">+</button><button type="button" id="calculatorKey20" aria-label="Racine carrée">√</button><button type="button" id="calculatorKey21" aria-label="Carré">x²</button></div><button id="calculatorCopy" class="calculator-copy" type="button" disabled>Reporter le résultat</button><p id="calculatorStatus" class="calculator-status" role="status" aria-live="polite"></p><p><span id="calculatorHint">√ et x² s’appliquent au calcul affiché.</span><br>Le temps continue de s’écouler.</p></div></dialog>
+<link rel="stylesheet" href="huit/givre.css"><script src="huit/porte.js"></script><script src="huit/ardoise.js"></script><script src="../niveau6/marche.js"></script><link rel="stylesheet" href="../calculatrice.css"><script src="../calculatrice.js"></script><script src="quiz.js"></script>
+<script src="huit/ateliers.js"></script><script>
+
+const full=document.getElementById('full');full.hidden=!document.fullscreenEnabled;document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'⛶ Quitter le plein écran':'⛶ Plein écran';
+
+const imgs=[null,null,new Image(),null,null,new Image(),new Image()];
+imgs[2].src='huit/atelier0.webp';imgs[5].src='../niveau6/art5.webp';imgs[6].src='../niveau6/art6.png';
+function cloudRouteMarkup(){
+      const line=sentiers.map(r=>'M'+r.map(p=>p.join(',')).join(' L')).join(' ');
+      const circles=cloudPoints.slice(1,-1).map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="32" ry="19" fill="url(#cloudCircleGold)" stroke="#ffc900" stroke-width="8"/><ellipse rx="29" ry="16" fill="none" stroke="#fffbd2" stroke-width="4"/></g>`).join('');
+      return `<defs><radialGradient id="cloudCircleGold"><stop offset="0" stop-color="#fff9bd"/><stop offset=".55" stop-color="#ffe05c"/><stop offset="1" stop-color="#eeb000"/></radialGradient><filter id="cloudRouteGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs><path d="${line}" fill="none" stroke="#ffc600" stroke-width="13" opacity=".7" filter="url(#cloudRouteGlow)"/><path d="${line}" fill="none" stroke="#ffd02a" stroke-width="8"/><path d="${line}" fill="none" stroke="#fff6a5" stroke-width="3"/>${circles}`;
+    }
+    
+const $=id=>document.getElementById(id),map=$('map'),hero=$('hero'),go=$('go'),q=$('quiz'),back=$('back');
+const names=['Le chalet','Le cerf de glace','Le moulin gelé','Le clocher','Le palais de cristal'];
+const skills=['Priorités avec les relatifs','Notation scientifique','Proportions en pourcentage','Probabilités · 32 cartes','Équations ax + b = c'];
+const cloudRoutes=[
+ [[258,859],[302,816],[381,783],[399,764],[385,733],[409,712],[470,686],[485,647],[448,630]],
+ [[448,630],[485,647],[552,667],[606,652],[654,630],[684,600],[712,585],[755,566],[799,565],[878,595]],
+ [[878,595],[799,565],[755,566],[719,580],[681,561],[633,539],[541,509],[481,485],[457,462],[469,446],[487,435],[452,425],[403,412],[325,397],[228,368]],
+ [[228,368],[325,397],[403,412],[452,425],[535,410],[643,389],[707,368],[751,344],[783,328],[872,311]],
+ [[872,311],[789,324],[733,316],[622,294],[524,276],[478,257],[477,241],[510,218],[466,213],[444,199]]
+];
+const sentiers=cloudRoutes.map(Marche.courbe);
+const cloudPoints=[cloudRoutes[0][0],...cloudRoutes.map(r=>r.at(-1)),[0,0]];
+let at=0,busy=false,trip=false,previewOnly=false,best=[0,0,0,0,0];
+let libre=new URLSearchParams(location.search).get('mode')!=='parcours';
+let bridge=null;try{if(parent.questPort?.world===8)bridge=parent.questPort}catch{}
+if(bridge)libre=false;
+const key=bridge?.key||'mq.givre.'+(libre?'libre':'parcours');
+document.querySelector('.quiz-stage-label small').textContent=bridge?.user||(libre?'Essai libre':'Parcours invité');
+function refreshScores(){
+ let stored=[];
+ try{stored=JSON.parse(localStorage.getItem(key))||[]}catch{}
+ best=best.map((_,i)=>Math.min(10,Number(stored[i])||0));
+ if(bridge)best=bridge.passed().map((ok,i)=>ok?Math.max(8,best[i]):Math.min(7,best[i]));
+}
+refreshScores();
+at=bridge?.position||0;
+window.refreshPort=()=>{refreshScores();if(!busy&&!trip)show()};
+function save(){try{localStorage.setItem(key,JSON.stringify(best))}catch{}}
+function pose(p){Marche.pose(hero,p,imgs[6])}
+function show(){
+let next=best.findIndex(n=>n<8);if(next<0)next=4;
+$('rows').innerHTML=names.map((n,i)=>'<button class="row '+(next===i?'current':'')+'" data-i="'+(i+1)+'"><b>'+(i+1)+'</b><div>'+n+'<span>'+skills[i]+'</span></div><em class="'+(best[i]>=8?'ok':'')+'">'+(best[i]>=8?'✓':best[i]+'/10')+'</em></button>').join('');
+const won=best.every(n=>n>=8);
+for(const button of map.querySelectorAll('[data-i]')){
+ const i=button.dataset.i-1;
+ button.disabled=!libre&&i>next;button.classList.toggle('won',best[i]>=8);
+ button.setAttribute('aria-label',(i+1)+' · '+names[i]+' · '+skills[i]+(button.disabled?' · verrouillé':best[i]>=8?' · réussi':''));
+}
+map.classList.toggle('won',won);
+go.textContent=won?'✦ Vallée terminée !':'Jouer • '+names[next];go.onclick=()=>won?finish():visit(next+1);pose(cloudPoints[at]);save()}
+const entrance=$('entry');
+$('help').onclick=()=>window.MQAideOpen?window.MQAideOpen($('help')):$('hint').showModal();
+const scenes=names.map((name,i)=>({name,src:'huit/atelier'+(i+1)+'.webp'}));
+function prepareDecor(i){
+ const decor=$('scenery');
+ decor.src=scenes[i].src;
+ decor.alt=scenes[i].name+' · La Vallée du Givre';
+ return decor.decode().catch(()=>{decor.src=imgs[2].src});
+}
+function finish(){closeEntry();$('victory').showModal()}
+$('suite').onclick=()=>{if(bridge)bridge.land();else location.href='../niveau9/index.html?mode=parcours'};
+$('dismiss').onclick=()=>$('victory').close();
+function closeEntry(){
+ $('mode').hidden=!!bridge;entrance.hidden=true;map.classList.remove('inside');
+ for(const row of $('rows').children)row.removeAttribute('aria-current');
+}
+function openEntry(i){
+ $('mode').hidden=true;window.MQAideKey=Object.keys(AM1)[i];tableau(i);$('num').textContent=i+1;$('topic').textContent='À toi de jouer !';
+ const done=best[i]>=8;
+ $('begin').textContent=done?'Rejouer':'▶ Commencer le défi';
+ $('skip').hidden=!done;
+ $('skip').onclick=()=>{
+   closeEntry();
+   if(i+1<names.length)visit(i+2);
+   else if(best.every(v=>v>=8))finish();
+   else go.click();
+ };
+ $('milestone').innerHTML=['Première','Deuxième','Troisième','Quatrième','Cinquième'][i]+' épreuve<br>atteinte !';
+ $('seconds').textContent=tempsPort(i)+' s';$('begin').onclick=()=>quiz(i);
+ map.classList.add('inside');entrance.hidden=false;
+ $('rows').children[i].setAttribute('aria-current','true');
+ $('begin').focus({preventScroll:true});
+}
+$('returnMap').onclick=()=>{closeEntry();go.focus({preventScroll:true})};
+$('screen').onclick=()=>full.click();$('screen').hidden=full.hidden;
+document.addEventListener('fullscreenchange',()=>{$('screen').textContent=full.textContent});
+$('restart').onclick=()=>{closeEntry();at=0;show()};
+$('replay').onclick=()=>{const dest=at;closeEntry();at=dest-1;pose(cloudPoints[at]);visit(dest)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('#mqAide:not([hidden])')&&!q.open&&!$('hint').open&&!entrance.hidden)closeEntry()});
+async function visit(i){
+ if(busy||trip||(!libre&&best.slice(0,i-1).some(n=>n<8)))return;
+ busy=true;closeEntry();
+ const ready=prepareDecor(i-1);
+
+ const animation=!matchMedia('(prefers-reduced-motion: reduce)').matches&&hero.animate;
+ if(animation&&at!==i){
+   const routes=sentiers.slice(Math.min(at,i),Math.max(at,i));
+   if(i<at)routes.reverse().forEach((r,j)=>routes[j]=r.slice().reverse());
+   // Marquer le demi-tour à la criée, sans arrêts aux simples virages.
+   let chemin=routes.shift().slice();
+   for(const r of routes){
+     if([1,2,3,4].some(i=>chemin.at(-1)===cloudPoints[i])){await Marche.suivre(hero,chemin);chemin=r.slice()}
+     else chemin.push(...r.slice(1))
+   }
+   await Marche.suivre(hero,chemin);
+   await new Promise(resolve=>setTimeout(resolve,240))
+ }
+ await ready;at=i;bridge?.arrive(i-1);show();busy=false;
+ openEntry(i-1)
+}
+function quiz(i){
+ lancerEpreuve({
+  module:modulesPort[i],secondes:tempsPort(i),titre:skills[i],niveau:8,monde:'La Vallée du Givre',
+  consigne:['Effectue le calcul.','Écris en notation scientifique, par exemple 4,5e-3.','En % · Arrondis à l’unité et saisis le nombre seul.','Jeu de 32 cartes · Donne la probabilité en fraction.','Quelle est la valeur de x ?'][i],
+  onRetour:()=>{closeEntry();go.focus({preventScroll:true})},
+  onBilan:(score,answers)=>{bridge?.record(i,score,answers);best[i]=Math.max(best[i],score);show();return best.every(n=>n>=8)},
+  onSuite:win=>{if(win)finish();else go.click()}
+ })
+}
+if(bridge)$('test').textContent='← Niveau précédent';
+$('test').onclick=()=>{if(!busy){if(bridge)bridge.leave();else passage()}};
+$('mode').hidden=!!bridge;
+$('mode').textContent=libre?'Essai libre · Passer en parcours':'Parcours · Passer en essai libre';
+$('mode').onclick=()=>location.href=location.pathname+(libre?'?mode=parcours':'')+'#carte';
+if(libre)document.querySelector('aside footer').textContent='Essai libre · Choisis une pastille';
+
+Promise.all([Marche.ready,...imgs.filter(Boolean).map(i=>i.decode())]).then(()=>{
+$('bg').src=imgs[2].src;document.querySelector('aside').style.backgroundImage='url('+imgs[5].src+')';map.querySelector('svg').innerHTML=cloudRouteMarkup();
+$('pins').innerHTML=cloudPoints.slice(1,-1).map(([x,y],i)=>'<button aria-label="'+names[i]+'" class="pin" data-i="'+(i+1)+'" style="left:'+x/16.72+'%;top:'+y/9.41+'%">'+(i+1)+'</button>').join('');
+map.style.transformOrigin='55% 23%';map.onclick=e=>{let b=e.target.closest('[data-i]');if(b)visit(+b.dataset.i)};
+map.hidden=false;show();if(at)visit(at);else if(!location.hash)passage()
+})
+</script><script src="aide-cours.js?v=2"></script></html>

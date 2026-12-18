@@ -1,0 +1,19 @@
+#map h1{font-size:1.88cqw}
+#map h1 small{display:block;color:white;margin-bottom:.3cqw}
+#map button:disabled{cursor:default;filter:none}
+#map .pin.won{color:#185837}
+#map .row span{line-height:1.05;font-size:.96cqw}
+#map.inside aside .row span{font-size:.82cqw}
+#map .pin:focus-visible{outline:.2cqw solid white;border-radius:50%}
+#victory{color:#ffe7ab;text-align:center;background:linear-gradient(#124372,#051932);border:5px double #ffcf65;border-radius:20px;padding:2em;font:clamp(16px,2vw,26px) Georgia;max-width:75vw}
+#victory::backdrop{background:#031630a8}
+#victory button{padding:.75em 1.5em;background:#fce7ac;color:#072244;border:2px solid #eead35;border-radius:20px;font:bold 17px Georgia}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.04;text-align:center}
+.fr .n{border-bottom:.07em solid;padding:0 .15em .08em}
+.fr .d{padding-top:.08em}
+#quizForm:has(#fraction:not([hidden])){gap:4px}
+#fraction{padding-top:4px;border-top:3px solid #0b295b}
+#quizForm:has(#fraction:not([hidden])) #quizAnswer,#den{box-sizing:border-box;width:112px;min-height:0;height:clamp(27px,6dvh,52px);padding:0;text-align:center;font:bold clamp(18px,3.7dvh,32px) Georgia;border:2px solid #174b99;border-radius:12px;color:#0b2551}
+#den:focus{outline:3px solid #ffce63}
+#quizOperation:has(.fr){display:block;line-height:1.15}
+#quizOperation:has(.fr) .instruction{margin-bottom:.4em}

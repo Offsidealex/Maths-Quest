@@ -53,7 +53,7 @@ aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:
 <link rel="stylesheet" href="sept/sanctuaire.css"><link rel="stylesheet" href="decor-atelier.css">
 <link rel="stylesheet" href="sept/ardoise.css">
 <dialog id="hint" aria-labelledby="hintTitle"><strong id="hintTitle"></strong><p id="hintText"></p><form method="dialog"><button>Retour à l’atelier</button></form></dialog>
-<dialog id="victory"><strong>✦ Niveau 7 terminé ✦</strong><p>Tu as réussi les cinq épreuves du Sanctuaire des Marées.</p><button id="dismiss">Retour à la carte</button></dialog>
+<dialog id="victory"><strong>✦ Niveau 7 terminé ✦</strong><p>Tu as réussi les cinq épreuves du Sanctuaire des Marées.</p><button id="suite">Franchir le portail vers la Vallée du Givre</button><button id="dismiss">Retour à la carte</button></dialog>
 <dialog class="quiz-screen" id="quiz"><header class="quiz-header">
       <div class="quiz-brand">
         <span class="quiz-logo" aria-hidden="true"><svg viewBox="0 0 64 68" width="45" height="48" role="presentation"><path d="M32 3 57 12 55 39Q47 55 32 64 17 55 9 39L7 12Z" fill="#173d79" stroke="#f8d38c" stroke-width="3"/><path d="M32 22Q23 14 15 20V43Q25 38 32 45Q39 38 49 43V20Q40 14 32 22Z" fill="#fff3cd" stroke="#d7b36a" stroke-width="2"/><path d="M32 22V45" fill="none" stroke="#aa8246" stroke-width="2"/><path d="M18 25Q25 23 29 27M35 27Q41 23 46 25M18 31Q24 29 29 33M35 33Q41 29 46 31" fill="none" stroke="#a68a5c" stroke-width="1.5"/></svg></span>
@@ -63,7 +63,8 @@ aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:
     </header>
     <div class="quiz-content">
       <div id="quizQuestions" class="quiz-questions">
-        <button id="quizBack" class="quiz-back" type="button">← Retour à la carte</button>
+        <div class="quiz-tools"><button id="quizBack" class="quiz-back" type="button">← Retour à la carte</button>
+        <button id="calculatorToggle" class="calculator-launch" type="button" aria-expanded="false" aria-controls="calculatorDrawer" hidden>▦ Calculatrice</button></div>
         <div class="quiz-summary-head">
           <div class="quiz-title-wrap">
             <span class="quiz-icon" aria-hidden="true">⚔</span>
@@ -105,8 +106,8 @@ aside footer{font:bold 1.07cqw Georgia;border-top:1px solid #bd914b;padding-top:
       </div>
     </div>
   
-</dialog>
-<script src="sept/ardoise.js"></script><script src="../niveau6/marche.js"></script><script src="quiz.js"></script>
+<div role="region" id="calculatorDrawer" class="calculator-drawer" hidden aria-labelledby="calculatorTitle"><div class="calculator-heading"><h2 id="calculatorTitle">Calculatrice</h2><button id="calculatorClose" type="button" aria-label="Fermer la calculatrice">×</button></div><label class="sr-only" for="calculatorDisplay">Calcul et résultat</label><input id="calculatorDisplay" class="calculator-display" type="text" readonly value="0" aria-describedby="calculatorStatus" autocomplete="off"><div class="calculator-keys"><button id="calculatorKey0" type="button" aria-label="Effacer tout">C</button><button id="calculatorKey1" type="button" aria-label="Effacer le dernier caractère">⌫</button><button id="calculatorKey2" type="button">(</button><button id="calculatorKey3" type="button">)</button><button id="calculatorKey4" type="button">7</button><button id="calculatorKey5" type="button">8</button><button id="calculatorKey6" type="button">9</button><button id="calculatorKey7" type="button" class="calc-operator">÷</button><button id="calculatorKey8" type="button">4</button><button id="calculatorKey9" type="button">5</button><button id="calculatorKey10" type="button">6</button><button id="calculatorKey11" type="button" class="calc-operator">×</button><button id="calculatorKey12" type="button">1</button><button id="calculatorKey13" type="button">2</button><button id="calculatorKey14" type="button">3</button><button id="calculatorKey15" type="button" class="calc-operator">−</button><button id="calculatorKey16" type="button">0</button><button id="calculatorKey17" type="button">,</button><button id="calculatorKey18" type="button" class="calc-equals">=</button><button id="calculatorKey19" type="button" class="calc-operator">+</button><button type="button" id="calculatorKey20" aria-label="Racine carrée">√</button><button type="button" id="calculatorKey21" aria-label="Carré">x²</button></div><button id="calculatorCopy" class="calculator-copy" type="button" disabled>Reporter le résultat</button><p id="calculatorStatus" class="calculator-status" role="status" aria-live="polite"></p><p><span id="calculatorHint">√ et x² s’appliquent au calcul affiché.</span><br>Le temps continue de s’écouler.</p></div></dialog>
+<script src="sept/ardoise.js"></script><script src="../niveau6/marche.js"></script><link rel="stylesheet" href="../calculatrice.css"><script src="../calculatrice.js"></script><script src="quiz.js"></script>
 <script src="sept/ateliers.js"></script><script>
 if(parent.questPort?.world!==7)location.replace('../index.html');
 const full=document.getElementById('full');full.hidden=!document.fullscreenEnabled;document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'⛶ Quitter le plein écran':'⛶ Plein écran';
@@ -166,6 +167,7 @@ function prepareDecor(i){
  return decor.decode().catch(()=>{decor.src=imgs[2].src});
 }
 function finish(){closeEntry();$('victory').showModal()}
+$('suite').onclick=()=>{bridge.land()};
 $('dismiss').onclick=()=>$('victory').close();
 function closeEntry(){
  entrance.hidden=true;map.classList.remove('inside');

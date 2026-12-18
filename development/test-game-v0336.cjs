@@ -52,6 +52,22 @@ function app(saved={},motion=false,classe=null){
  }
  for(let i=34;i<=38;i++)done.add(i);
  assert.equal(port.t.chooseResumeStage(done,38).stage,39);
+ assert.equal(new Set(catalog.map(m=>m.module)).size,54);
+ for(let world=7;world<10;world++){
+   const link=port.win.questPort;
+   link.land();assert.equal(port.win.questPort.world,world);
+   port.document.body.children.at(-1).remove=()=>{};
+   for(let i=0;i<5;i++)link.record(i,8,Array.from({length:10},()=>({elapsed:100})));
+   link.land();assert.equal(port.win.questPort.world,world+1);
+   const env={level:world+1};
+   vm.runInNewContext(fs.readFileSync(world===7?'niveau8/huit/ateliers.js':'niveau9/modules.js','utf8')+';this.keys=Object.keys(AM1)',env);
+   assert.deepEqual(Array.from(env.keys),catalog.filter(m=>m.id.startsWith('niveau'+(world+1)+'-')).map(m=>m.module));
+   const lessons=fs.readFileSync(world===7?'niveau8/aide-cours.js':'niveau9/aide-cours.js','utf8');
+   for(const k of env.keys)assert(lessons.includes(k+':{t:'),k);
+ }
+ assert.equal(port.document.body.children.at(-1).src,'niveau9/index.html?niveau=10');
+ assert.equal(port.t.chooseResumeStage(new Set([47,48]),47).stage,49);
+ console.log('PASS niveaux 7 à 10 et 54 modules distincts');
  console.log('PASS niveau 7, traversée, reprise et cinq ateliers.');
  const am={};vm.runInNewContext(fs.readFileSync('niveau6/ateliers.js','utf8')+';this.list=AM1',am);
  for(const m of port.t.portModules){
@@ -133,12 +149,13 @@ function app(saved={},motion=false,classe=null){
 
  const calc=app({'maths-quest-completed-challenges-v1':JSON.stringify(['tables','relatifs','fractions','niveau2-conv_long','niveau2-tableau_prop1'])});calc.t.enterCourt();for(let n=1;n<=3;n++){calc.t.moveCourt(n);await calc.advance(650)}calc.t.showQuiz();assert.equal(calc.t.stage,7);assert(!calc.get('calculatorToggle').hidden);assert(calc.get('calculatorDrawer').hidden);calc.get('calculatorToggle').events.click();assert(!calc.get('calculatorDrawer').hidden);assert.equal(calc.get('calculatorToggle').attrs['aria-expanded'],'true');
  for(const key of ['4','.','6','-','4','.','0','1','='])calc.t.calculatorKey(key);assert.equal(calc.get('calculatorDisplay').value,'0,59');calc.get('calculatorCopy').events.click();assert.equal(calc.get('quizAnswer').value,'0,59');assert.equal(calc.t.correct,0);assert.equal(calc.get('calculatorStatus').textContent.includes('Valider'),true);await calc.advance(1000);assert.equal(calc.get('quizTimerNumber').textContent,'59');
+ for(const key of ['C','8','1','√'])calc.t.calculatorKey(key);assert.equal(calc.get('calculatorDisplay').value,'9');calc.t.calculatorKey('x²');assert.equal(calc.get('calculatorDisplay').value,'81');
  for(const [expression,value] of [['4,6-4,01',.59],['(8-2)*3/2',9],['-2+3*4',10],['0.1+0.2',.3],['2*(-3)',-6]])assert.equal(calc.t.calculateExpression(expression),value);
  for(const expression of ['1/0','2+','(3-1','2foo','1..2','2(3)',''])assert.throws(()=>calc.t.calculateExpression(expression));
  calc.t.calculatorKey('C');for(const key of ['1','/','0','='])calc.t.calculatorKey(key);assert.equal(calc.get('calculatorStatus').textContent,'Division par zéro');assert(calc.get('calculatorCopy').disabled);calc.get('calculatorClose').events.click();assert(calc.get('calculatorDrawer').hidden);assert(!calc.get('quizScreen').classList.contains('calculator-open'));calc.get('calculatorToggle').events.click();calc.get('quizAnswer').value=String(calc.t.questions[0].answer);calc.t.gradeAnswer(false);assert(calc.get('calculatorCopy').disabled);await calc.advance(1400);assert.equal(calc.get('calculatorDisplay').value,'0');calc.t.closeQuiz();assert(calc.get('calculatorDrawer').hidden);assert(calc.get('calculatorToggle').hidden);
- const other=app();other.get('skipLevelOne').events.click();other.t.moveCourt(1);await other.advance(650);other.t.showQuiz();assert(other.get('calculatorToggle').hidden);other.get('calculatorToggle').events.click();assert(other.get('calculatorDrawer').hidden);
+ const other=app();other.get('skipLevelOne').events.click();other.t.moveCourt(1);await other.advance(650);other.t.showQuiz();assert(!other.get('calculatorToggle').hidden);other.get('calculatorToggle').events.click();assert(!other.get('calculatorDrawer').hidden);
  calc.get('.quiz-content').getBoundingClientRect=()=>({right:900});calc.get('calculatorDrawer').getBoundingClientRect=()=>({width:310});calc.t.positionCalculator();assert(calc.get('calculatorDrawer').hidden);calc.t.showQuiz();calc.get('calculatorToggle').events.click();assert.equal(calc.get('calculatorDrawer').style.right,'78px');
- console.log('PASS calculatrice : réservée à étendue, volet droite, clavier numérique, décimaux/parenthèses/priorités, erreurs, report sans validation, timer actif, remise à zéro et fermeture.');
+ console.log('PASS calculatrice : tous les niveaux, volet droite, clavier numérique, décimaux/parenthèses/priorités, erreurs, report sans validation, timer actif, remise à zéro et fermeture.');
 
  assert(!walk.get('observatoryEntrance').hidden);
  const directFour=app();directFour.get('skipLevelOne').events.click();directFour.get('skipLevelTwo').events.click();directFour.get('observatoryEnter').events.click();assert(!directFour.get('skipLevelThree').hidden);directFour.get('skipLevelThree').events.click();assert.equal(directFour.t.world,4);assert(directFour.get('skipLevelThree').hidden);directFour.t.moveCourt(1);await directFour.advance(650);directFour.t.showQuiz();assert(!directFour.get('quizScreen').hidden);assert.equal(directFour.t.stage,19);for(let stage=12;stage<=18;stage++)assert(!directFour.t.isChallengeCompleted(stage));
@@ -151,7 +168,7 @@ function app(saved={},motion=false,classe=null){
  const limits=[20,15,20,45,25,30,25,20,25,20,25,40,50];
  const artIndices=[0,1,2,4,9,7,11,3,5,6,8,10,12];
  for(let i=0;i<7;i++){
-  assert.equal(obs.t.stage,i+12);obs.t.showQuiz();assert.equal(obs.t.limit,limits[i]*2000);assert.equal(obs.get('calculatorToggle').hidden,![2,3].includes(i));assert(obs.get('quizScreen').style.backgroundImage.includes('observatoryArts-'+artIndices[i]));assert(obs.get('.quiz-brand small').textContent.includes('3'));
+  assert.equal(obs.t.stage,i+12);obs.t.showQuiz();assert.equal(obs.t.limit,limits[i]*2000);assert.equal(obs.get('calculatorToggle').hidden,false);assert(obs.get('quizScreen').style.backgroundImage.includes('observatoryArts-'+artIndices[i]));assert(obs.get('.quiz-brand small').textContent.includes('3'));
   for(let j=0;j<10;j++){const q=obs.t.questions[obs.t.index];obs.get('quizAnswer').value=typeof q.answer==='object'?q.answer.n+'/'+q.answer.d:String(q.answer).replace('.',',');obs.t.gradeAnswer(false);await obs.advance(1400)}
   assert.equal(obs.t.correct,10);assert(obs.t.isChallengeCompleted(i+12));obs.t.closeQuiz(true);await obs.advance(i===6?18000:650);
  }
@@ -160,7 +177,7 @@ function app(saved={},motion=false,classe=null){
  assert.equal(obs.t.world,4);assert.equal(obs.t.stage,19);assert.equal(obs.get('courtCount').textContent,'0 / 6 défis validés');assert(obs.get('courtBackground').src.includes('forge-jardins-phenix-v0377.png'));assert.equal(obs.get('courtWorldTitle').textContent,'Niveau 4');
  obs.t.moveCourt(1);await obs.advance(650);
  for(let i=0;i<6;i++){
-  assert.equal(obs.t.stage,i+19);obs.t.showQuiz();assert.equal(obs.t.limit,limits[i+7]*2000);assert.equal(obs.get('calculatorToggle').hidden,![0,2,3,5].includes(i));assert(obs.get('quizScreen').style.backgroundImage.includes('observatoryArts-'+artIndices[i+7]));assert(obs.get('.quiz-brand small').textContent.includes('4'));
+  assert.equal(obs.t.stage,i+19);obs.t.showQuiz();assert.equal(obs.t.limit,limits[i+7]*2000);assert.equal(obs.get('calculatorToggle').hidden,false);assert(obs.get('quizScreen').style.backgroundImage.includes('observatoryArts-'+artIndices[i+7]));assert(obs.get('.quiz-brand small').textContent.includes('4'));
   for(let j=0;j<10;j++){const q=obs.t.questions[obs.t.index];obs.get('quizAnswer').value=typeof q.answer==='object'?q.answer.n+'/'+q.answer.d:String(q.answer).replace('.',',');obs.t.gradeAnswer(false);await obs.advance(1400)}
   assert.equal(obs.t.correct,10);assert(obs.t.isChallengeCompleted(i+19));obs.t.closeQuiz(true);await obs.advance(i===5?18000:650);
  }
